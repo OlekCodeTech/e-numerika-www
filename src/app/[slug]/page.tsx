@@ -61,6 +61,7 @@ const servicePhoto: Record<string, [string, string]> = {
   "zakladanie-spolek-z-oo": ["wspolpraca-uscisk-dloni", "Uścisk dłoni po podpisaniu dokumentów spółki"],
   "schematy-dekretacji-rewizor-nexo": ["program-ksiegowy-ekran", "Program księgowy z tabelami zapisów na monitorze"],
   "zmiana-biura-rachunkowego": ["wspolpraca-uscisk-dloni", "Uścisk dłoni z nową księgową przy przekazaniu dokumentów firmy"],
+  "ksef-wdrozenie": ["program-ksiegowy-ekran", "Program do faktur połączony z KSeF na ekranie monitora"],
   "biuro-rachunkowe-online": ["faktura-zdjecie-telefonem", "Zdjęcie faktury telefonem do księgowości online"],
 };
 

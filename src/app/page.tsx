@@ -36,7 +36,7 @@ const steps = [
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
-  const featured = ["ksiegowosc-jdg", "ksiegowosc-spolki-z-oo", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "zakladanie-spolek-z-oo", "schematy-dekretacji-rewizor-nexo"].map((s) => services.find((x) => x.slug === s)!);
+  const featured = ["ksiegowosc-jdg", "ksiegowosc-spolki-z-oo", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "ksef-wdrozenie", "schematy-dekretacji-rewizor-nexo"].map((s) => services.find((x) => x.slug === s)!);
 
   return (
     <>

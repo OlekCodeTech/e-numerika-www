@@ -523,6 +523,76 @@ export const services: Service[] = [
       { q: "Czy zmiana księgowej wymaga zgłoszenia w urzędzie?", a: "Składamy nowe pełnomocnictwa do podpisywania deklaracji i do kontaktu z ZUS, a poprzednie odwołujemy. Zmianę miejsca przechowywania dokumentacji zgłaszamy tam, gdzie wymagają tego przepisy." },
     ],
   },
+  {
+    slug: "ksef-wdrozenie",
+    name: "KSeF – wdrożenie i obsługa",
+    short: "KSeF",
+    icon: "file",
+    group: "doradztwo",
+    badge: "Od 2027 r. także najmniejsze firmy",
+    teaser: "Wdrażamy Krajowy System e-Faktur: uprawnienia, program do faktur, odbiór faktur kosztowych i plan na wypadek awarii.",
+    metaTitle: "KSeF dla firm – wdrożenie, uprawnienia i obsługa e-faktur",
+    metaDescription: "Pomoc we wdrożeniu KSeF: nadanie uprawnień, wybór programu do faktur, odbiór faktur kosztowych, tryb offline i kody QR. Dla JDG i spółek, także online.",
+    h1: "KSeF bez nerwów: wdrożenie i bieżąca obsługa e-faktur",
+    lead: "Krajowy System e-Faktur zmienił sposób wystawiania i odbierania faktur. Ustawiamy go w Twojej firmie od uprawnień po pierwszą fakturę i pilnujemy, żeby księgowość dostawała dokumenty prosto z systemu.",
+    highlights: ["Uprawnienia i dostęp dla Ciebie, zespołu i biura", "Faktury kosztowe pobierane prosto z KSeF", "Procedura na awarię i brak internetu"],
+    sections: [
+      {
+        title: "Kogo i od kiedy dotyczy KSeF",
+        text: "Obowiązek wchodził etapami. Najwięksi podatnicy wystawiają faktury w KSeF od 1 lutego 2026 r., pozostałe firmy od 1 kwietnia 2026 r., a przedsiębiorcy o najmniejszej sprzedaży, do 10 tys. zł miesięcznie, od 1 stycznia 2027 r. Odbierać faktury w systemie muszą wszyscy od początku, bo kontrahenci wystawiają je już wyłącznie tam.",
+        bullets: [
+          "Faktury dla firm (B2B) wystawiasz w KSeF, w ustrukturyzowanym formacie",
+          "Faktury dla konsumentów pozostają poza obowiązkiem",
+          "Dotyczy także podatników zwolnionych z VAT",
+          "Fakturę uznaje się za wystawioną po nadaniu jej numeru KSeF",
+        ],
+      },
+      {
+        title: "Co zmienia się od 1 stycznia 2027 r.",
+        text: "Ostatni etap wdrożenia obejmuje nie tylko najmniejsze firmy. Kilka zmian dotyczy wszystkich, którzy już korzystają z systemu.",
+        bullets: [
+          "Do systemu wchodzą przedsiębiorcy ze sprzedażą do 10 tys. zł miesięcznie",
+          "Paragon z NIP do 450 zł przestaje być fakturą uproszczoną i nie daje prawa do odliczenia VAT",
+          "W przelewach między czynnymi podatnikami VAT podaje się numer KSeF faktury",
+          "Kasa fiskalna nie służy już do wystawiania faktur",
+        ],
+      },
+      {
+        title: "Jak wygląda wdrożenie KSeF z nami",
+        text: "Zaczynamy od sprawdzenia, jak dziś wystawiasz faktury i kto w firmie powinien mieć do nich dostęp. Resztę przeprowadzamy zdalnie, zwykle w ciągu jednego spotkania.",
+        bullets: [
+          "Logowanie do KSeF: profil zaufany, podpis lub pieczęć kwalifikowana",
+          "Dla spółek: zgłoszenie ZAW-FA, które wskazuje pierwszą osobę z uprawnieniami",
+          "Nadanie uprawnień pracownikom i naszemu biuru, z podziałem na wystawianie i przeglądanie",
+          "Wybór i ustawienie programu do faktur połączonego z KSeF",
+          "Certyfikat KSeF lub token do integracji programu z systemem",
+          "Pierwsza faktura testowa i krótka instrukcja dla zespołu",
+        ],
+      },
+      {
+        title: "Faktury kosztowe i księgowość po wdrożeniu",
+        text: "Po nadaniu uprawnień pobieramy faktury zakupowe bezpośrednio z KSeF, więc nie musisz ich skanować ani przesyłać. Twoim zadaniem pozostaje potwierdzenie, które wydatki są firmowe, oraz dosłanie dokumentów spoza systemu: faktur zagranicznych, rachunków i umów.",
+      },
+      {
+        title: "Awaria, brak internetu i kody QR",
+        text: "System przewiduje sytuacje, w których faktury nie da się wysłać od razu. Ustalamy z Tobą prostą procedurę, żeby sprzedaż nie stanęła, a faktura trafiła do KSeF w terminie.",
+        bullets: [
+          "Tryb offline24: wystawiasz fakturę bez połączenia i dosyłasz ją do systemu najpóźniej następnego dnia roboczego",
+          "Tryb awaryjny: stosowany po oficjalnym komunikacie o awarii KSeF",
+          "Faktura przekazywana nabywcy poza systemem musi mieć kod QR",
+          "Korekty wystawia się wyłącznie w KSeF, jako faktury korygujące",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Czy mała firma też musi korzystać z KSeF?", a: "Tak. Od 1 stycznia 2027 r. obowiązek wystawiania faktur w KSeF obejmuje również przedsiębiorców o najmniejszej sprzedaży, do 10 tys. zł miesięcznie. Odbierać faktury od kontrahentów w systemie trzeba już wcześniej." },
+      { q: "Czy do KSeF potrzebny jest płatny program?", a: "Nie jest wymagany. Faktury można wystawiać w bezpłatnych narzędziach Ministerstwa Finansów. Przy większej liczbie dokumentów wygodniejszy bywa program do faktur połączony z KSeF, który udostępniamy klientom." },
+      { q: "Jak nadać biuru rachunkowemu uprawnienia w KSeF?", a: "Osoba z uprawnieniami właścicielskimi loguje się do KSeF i nadaje biuru uprawnienia do przeglądania lub wystawiania faktur. W spółkach bez pieczęci kwalifikowanej wcześniej składa się w urzędzie skarbowym zgłoszenie ZAW-FA. Przeprowadzamy przez to krok po kroku." },
+      { q: "Co grozi za wystawienie faktury poza KSeF?", a: "Przepisy przewidują karę do 100% kwoty VAT z faktury wystawionej poza systemem. Stosowanie kar zostało odroczone, a termin był już przesuwany, dlatego nie warto opierać na nim planu. Obowiązek korzystania z systemu działa niezależnie od sankcji." },
+      { q: "Czy faktury dla osób prywatnych też trafiają do KSeF?", a: "Nie muszą. Faktury dla konsumentów pozostają poza obowiązkowym KSeF i można je wystawiać jak dotąd." },
+      { q: "Ile kosztuje wdrożenie KSeF?", a: "Klientom, których księgi prowadzimy, pomagamy w ramach bieżącej współpracy. Dla pozostałych firm wyceniamy wdrożenie po krótkiej rozmowie, zależnie od liczby użytkowników i używanego programu." },
+    ],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
