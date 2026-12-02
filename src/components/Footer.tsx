@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from "./CookieConsent";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
@@ -89,6 +90,7 @@ export default function Footer() {
                 ["/o-nas/", "O nas"],
                 ["/kontakt/", "Kontakt"],
                 ["/polityka-prywatnosci/", "Polityka prywatności"],
+                ["/polityka-cookies/", "Polityka cookies"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className={link}>
@@ -96,6 +98,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton className="text-left text-white/75 transition-colors hover:text-white" />
+              </li>
             </ul>
           </nav>
         </div>

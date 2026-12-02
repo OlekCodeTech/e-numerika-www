@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/o-nas/", 0.6],
     ["/kontakt/", 0.7],
     ["/polityka-prywatnosci/", 0.2],
+    ["/polityka-cookies/", 0.2],
   ];
   return [
     ...statics.map(([p, priority]) => ({ url: `${siteUrl}${p}`, lastModified: now, changeFrequency: "monthly" as const, priority })),

@@ -1,6 +1,6 @@
 ---
 title: "Polityka prywatności"
-updated: "2026-11-24"
+updated: "2026-12-02"
 ---
 
 Dbamy o prywatność osób odwiedzających serwis e-numerika.pl. Poniżej wyjaśniamy, jakie dane zbieramy, po co to robimy i jakie prawa Ci przysługują.
@@ -21,7 +21,7 @@ Kontakt w sprawach dotyczących danych osobowych: [biuro@e-numerika.pl](mailto:b
 
 ## 3. Pliki cookies
 
-Strona nie używa plików cookies do celów reklamowych ani analitycznych. Jeśli w przyszłości wdrożymy narzędzia analityczne, poprosimy o zgodę w banerze i zaktualizujemy tę politykę.
+Zasady korzystania z plików cookies i pamięci przeglądarki, ich rodzaje oraz sposób zmiany zgody opisujemy w osobnym dokumencie: [polityka cookies](/polityka-cookies/). Pliki statystyczne i marketingowe zapisujemy wyłącznie po wyrażeniu zgody w banerze.
 
 ## 4. Komu przekazujemy dane
 

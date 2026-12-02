@@ -1,3 +1,4 @@
+import CookieConsent from "@/components/CookieConsent";
 import { services } from "@/data/services";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="tresc">{children}</main>
         <Footer />
+        <CookieConsent />
         <JsonLd data={organization} />
         <JsonLd data={website} />
       </body>
