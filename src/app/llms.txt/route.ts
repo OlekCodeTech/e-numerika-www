@@ -1,0 +1,40 @@
+import { cities } from "@/data/cities";
+import { hr, packs } from "@/data/pricing";
+import { services } from "@/data/services";
+import { site } from "@/data/site";
+import { getAllPosts } from "@/lib/posts";
+import { siteUrl } from "@/lib/utils";
+
+export const dynamic = "force-static";
+
+/** llms.txt – zwięzły opis firmy i mapa treści dla asystentów AI i wyszukiwarek opartych na modelach językowych. */
+export function GET() {
+  const u = (p: string) => `${siteUrl}${p}`;
+  const lines = [
+    "# E-Numerika – biuro rachunkowe",
+    "",
+    `> Biuro rachunkowe z siedzibą w Bezrzeczu pod Szczecinem (${site.street}, ${site.postal} ${site.city}). Prowadzi księgowość jednoosobowych działalności i spółek z o.o., kadry i płace oraz sporządza sprawozdania finansowe. Obsługa stacjonarna w okolicach Szczecina i online w całej Polsce. Kontakt: ${site.phone}, ${site.email}.`,
+    "",
+    "## Ceny (netto, miesięcznie)",
+    `- Jednoosobowa działalność: od ${packs.jdg[0].price} zł`,
+    `- Spółka z o.o.: od ${packs.spolka[0].price} zł`,
+    `- Kadry i płace: od ${Math.min(...hr.map((h) => h.price))} zł za osobę`,
+    `- [Pełny cennik](${u("/uslugi-ksiegowe-cennik/")})`,
+    `- [Kalkulator księgowości](${u("/kalkulator-ksiegowosci/")})`,
+    "",
+    "## Usługi",
+    ...services.map((s) => `- [${s.name}](${u(`/${s.slug}/`)}): ${s.teaser}`),
+    "",
+    "## Lokalizacje",
+    ...cities.map((c) => `- [Biuro rachunkowe ${c.name}](${u(`/${c.slug}/`)}): ${c.intro}`),
+    "",
+    "## Poradniki",
+    ...getAllPosts().map((p) => `- [${p.title}](${u(`/${p.slug}/`)}): ${p.excerpt}`),
+    "",
+    "## Firma",
+    `- [O nas](${u("/o-nas/")})`,
+    `- [Kontakt](${u("/kontakt/")})`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

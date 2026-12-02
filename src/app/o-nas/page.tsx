@@ -1,3 +1,4 @@
+import { AreaLinks } from "@/components/seo-blocks";
 import { Eye, Handshake, Laptop, Timer } from "lucide-react";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 import { CtaBand, PageHero } from "@/components/blocks";
@@ -109,6 +110,7 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+      <AreaLinks />
       <CtaBand className="pt-0 sm:pt-0" />
     </>
   );

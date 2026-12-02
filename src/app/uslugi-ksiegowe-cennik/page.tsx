@@ -1,3 +1,4 @@
+import { AreaLinks } from "@/components/seo-blocks";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import Faq from "@/components/Faq";
@@ -11,7 +12,7 @@ import { siteUrl } from "@/lib/utils";
 
 export const metadata = pageMeta({
   path: "/uslugi-ksiegowe-cennik/",
-  title: "Cennik usług księgowych – pakiety od 200 zł netto",
+  title: "Cennik usług księgowych – księgowość online od 200 zł",
   description: "Jawny cennik biura rachunkowego: księgowość JDG od 200 zł, spółki z o.o. od 320 zł netto, kadry i płace od 35 zł za osobę. Sprawdź, co zawiera każdy pakiet.",
 });
 
@@ -95,6 +96,7 @@ export default function PricingPage() {
           </div>
         </Container>
       </section>
+      <AreaLinks />
       <CtaBand className="pt-0 sm:pt-0" />
     </>
   );

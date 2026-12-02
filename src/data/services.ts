@@ -51,6 +51,11 @@ export const services: Service[] = [
         title: "Dla kogo",
         text: "Obsługujemy spółki z o.o., spółki osobowe i jednoosobowe działalności z różnych branż: usługi, handel, e-commerce, IT, budownictwo i transport. Jeśli zmieniasz biuro, przejmiemy księgi w trakcie roku i zadbamy o ciągłość rozliczeń.",
       },
+      {
+        title: "Kompleksowa obsługa księgowa w jednej cenie",
+        text: "Kompleksowa obsługa oznacza, że nie dopłacasz osobno za deklaracje, JPK ani kontakt z urzędem. W miesięcznym abonamencie mieści się księgowanie dokumentów, rozliczenie podatków, przygotowanie przelewów i przypomnienia o terminach. Kadry i płace dołączasz wtedy, gdy zatrudnisz pierwszą osobę.",
+        bullets: ["Jedna faktura miesięcznie, bez dopłat za deklaracje", "Informacja o podatkach przed terminem płatności", "Reprezentacja przed urzędem skarbowym i ZUS na podstawie pełnomocnictwa", "Roczne zeznanie i zamknięcie roku w cenie pakietu"],
+      },
     ],
     faq: [
       { q: "Ile kosztuje obsługa księgowa?", a: "Cena zależy od formy prawnej i liczby dokumentów w miesiącu. Pakiety dla JDG zaczynają się od 200 zł netto, a dla spółek od 320 zł netto. Dokładną kwotę policzysz w kalkulatorze na stronie." },
@@ -93,6 +98,11 @@ export const services: Service[] = [
         title: "Raporty, które rozumiesz",
         text: "Oprócz obowiązkowych deklaracji możesz otrzymywać zestawienie wyniku, należności i zobowiązań. Zarząd widzi, ile spółka zarabia i jaki podatek zapłaci, zanim minie termin.",
       },
+      {
+        title: "Obowiązki spółki z o.o., których pilnujemy",
+        text: "Spółka z o.o. prowadzi pełną księgowość od pierwszego dnia, niezależnie od obrotu. Do tego dochodzą obowiązki, o których łatwo zapomnieć, gdy zajmujesz się sprzedażą. Bierzemy je na siebie i przypominamy o podpisach z wyprzedzeniem.",
+        bullets: ["Zaliczki CIT i roczne zeznanie CIT-8", "JPK_V7 i rozliczenia VAT, także transakcje zagraniczne", "Sprawozdanie finansowe: sporządzenie w 3 miesiące po roku obrotowym, zatwierdzenie w 6 miesięcy i złożenie do KRS", "Zgłoszenia do Centralnego Rejestru Beneficjentów Rzeczywistych", "Dokumentacja uchwał wspólników dotyczących wyniku"],
+      },
     ],
     faq: [
       { q: "Ile kosztuje księgowość spółki z o.o.?", a: "Pakiety dla spółek zaczynają się od 320 zł netto miesięcznie (do 10 dokumentów). Przy 45 dokumentach to 700 zł netto. Dokładną kwotę dla swojej liczby dokumentów policzysz w kalkulatorze." },
@@ -132,6 +142,11 @@ export const services: Service[] = [
         title: "Start działalności",
         text: "Pomagamy wypełnić wniosek CEIDG, wybrać kody PKD, zgłosić się do VAT i skorzystać z ulgi na start oraz małego ZUS. Jeśli rozważasz przejście na spółkę z o.o., porównamy oba rozwiązania.",
       },
+      {
+        title: "Terminy, których pilnujemy za Ciebie",
+        text: "Jednoosobowa działalność ma w miesiącu kilka stałych dat. Przed każdą z nich dostajesz od nas kwotę do zapłaty i numer rachunku, więc nie musisz śledzić kalendarza podatkowego.",
+        bullets: ["Do 20. dnia miesiąca: składki ZUS i zaliczka na podatek dochodowy", "Do 25. dnia miesiąca: JPK_V7 i podatek VAT", "Do końca stycznia: roczne rozliczenia pracowników i zleceniobiorców", "Do 30 kwietnia: roczne zeznanie PIT-36, PIT-36L lub PIT-28"],
+      },
     ],
     faq: [
       { q: "Ile kosztuje księgowość JDG?", a: "Od 200 zł netto miesięcznie za pakiet do 10 dokumentów. Pakiet do 15 dokumentów kosztuje 300 zł netto, a do 45 dokumentów 450 zł netto. Każdy dokument ponad limit to 10 zł." },
@@ -146,7 +161,7 @@ export const services: Service[] = [
     icon: "users",
     group: "kadry",
     teaser: "Umowy, listy płac, ZUS, akta osobowe i PIT-11. Rozliczamy pracowników, zleceniobiorców i zarząd.",
-    metaTitle: "Obsługa kadrowa i płacowa firm – kadry i płace online",
+    metaTitle: "Obsługa kadrowo-płacowa firm – kadry i płace online",
     metaDescription: "Kadry i płace dla firm: umowy o pracę i zlecenia, listy płac, ZUS, akta osobowe, PIT-11. Od 35 zł netto za osobę. Obsługa online i stacjonarnie.",
     h1: "Obsługa kadrowa i płacowa",
     lead: "Zatrudniasz pierwszą osobę albo cały zespół? Przygotowujemy umowy, naliczamy wynagrodzenia, rozliczamy ZUS i podatki, prowadzimy akta osobowe. Pracownicy dostają wypłatę na czas, a Ty masz porządek w dokumentach.",
@@ -165,6 +180,11 @@ export const services: Service[] = [
       {
         title: "Dlaczego warto zlecić kadry na zewnątrz",
         text: "Przepisy płacowe zmieniają się kilka razy w roku. Zlecając kadry biuru, nie musisz śledzić każdej zmiany ani utrzymywać własnego programu. Płacisz tylko za osoby, które faktycznie rozliczamy w danym miesiącu.",
+      },
+      {
+        title: "Co dostajesz od nas co miesiąc",
+        text: "Obsługa kadrowo-płacowa to stały rytm: Ty przekazujesz informacje o czasie pracy i zmianach w zespole, a my oddajemy komplet gotowy do wypłat i wysyłki. Rozliczenie jednej osoby kosztuje od 35 do 60 zł netto miesięcznie.",
+        bullets: ["Lista płac i paski wynagrodzeń dla pracowników", "Kwoty przelewów: wynagrodzenia, ZUS i zaliczki na podatek", "Deklaracje rozliczeniowe ZUS wysłane w terminie", "Ewidencja urlopów, zwolnień i badań okresowych", "PIT-11 i PIT-4R po zakończeniu roku"],
       },
     ],
     faq: [
@@ -199,6 +219,11 @@ export const services: Service[] = [
         title: "Sprawozdanie dla spółki prowadzonej gdzie indziej",
         text: "Możemy sporządzić sprawozdanie także wtedy, gdy księgi prowadziło inne biuro lub własny dział księgowy. Zaczynamy od weryfikacji zestawienia obrotów i sald.",
       },
+      {
+        title: "Jak wygląda praca nad sprawozdaniem",
+        text: "Sprawozdanie finansowe przygotowujemy zarówno dla spółek, których księgi prowadzimy, jak i na jednorazowe zlecenie. W drugim przypadku zaczynamy od sprawdzenia danych, które dostajemy.",
+        bullets: ["Przekazujesz zestawienie obrotów i sald oraz dokumenty zamknięcia roku", "Weryfikujemy salda, rozrachunki i wycenę majątku", "Sporządzamy bilans, rachunek zysków i strat oraz informację dodatkową w formacie e-sprawozdania", "Zarząd podpisuje dokument podpisem elektronicznym", "Składamy sprawozdanie do KRS lub Szefa KAS"],
+      },
     ],
     faq: [
       { q: "Kto musi sporządzić sprawozdanie finansowe?", a: "Każda jednostka prowadząca księgi rachunkowe, w tym wszystkie spółki z o.o., również te bez przychodów." },
@@ -227,6 +252,11 @@ export const services: Service[] = [
         title: "Kiedy warto ją zaktualizować",
         text: "Po zmianie programu księgowego, wejściu w estoński CIT, przekroczeniu progów dla jednostek mikro i małych albo gdy firma zaczyna nowy rodzaj działalności. Nieaktualna polityka bywa pierwszą rzeczą, o którą pyta biegły rewident i urząd.",
       },
+      {
+        title: "Kto musi mieć politykę rachunkowości",
+        text: "Dokumentację zasad rachunkowości musi mieć każda jednostka, która prowadzi księgi rachunkowe. Dotyczy to wszystkich spółek kapitałowych, fundacji i stowarzyszeń, a także jednoosobowych działalności i spółek osobowych po przekroczeniu ustawowego limitu przychodów. Brak aktualnej polityki wychodzi zwykle przy badaniu sprawozdania albo kontroli.",
+        bullets: ["Spółki z o.o. i akcyjne, od dnia rejestracji", "Fundacje, stowarzyszenia i inne organizacje prowadzące księgi", "Firmy, które przeszły z KPiR na pełną księgowość", "Jednostki, które zmieniły program księgowy lub plan kont"],
+      },
     ],
     faq: [
       { q: "Czy mała spółka też potrzebuje polityki rachunkowości?", a: "Tak. Obowiązek dotyczy każdej jednostki prowadzącej księgi rachunkowe. Małe jednostki mogą natomiast skorzystać z uproszczeń, które wpisujemy do dokumentu." },
@@ -254,6 +284,11 @@ export const services: Service[] = [
       {
         title: "Jak wygląda konsultacja",
         text: "Opisujesz sytuację, przesyłasz dane i dostajesz pisemne podsumowanie z wyliczeniem wariantów. Konsultacje dla stałych klientów są częścią pakietu, a dla pozostałych firm wyceniamy je przed rozpoczęciem pracy.",
+      },
+      {
+        title: "Najczęstsze tematy konsultacji",
+        text: "Przedsiębiorcy przychodzą do nas przed decyzją, która zmienia wysokość podatków na dłużej. Liczymy warianty na liczbach z Twojej firmy i pokazujemy różnicę w złotych.",
+        bullets: ["Zmiana formy opodatkowania na kolejny rok", "Rejestracja do VAT albo korzystanie ze zwolnienia", "Samochód w firmie: zakup, leasing czy najem", "Przekształcenie działalności w spółkę z o.o.", "Zatrudnienie pierwszego pracownika i koszt etatu"],
       },
     ],
     faq: [
@@ -287,6 +322,11 @@ export const services: Service[] = [
         title: "Zakładanie i przekształcenia",
         text: "Wspieramy przy rejestracji działalności i spółek, przekształceniu JDG w spółkę z o.o. oraz zmianach w strukturze wspólników. Współpracujemy z kancelariami notarialnymi i prawnymi, gdy sprawa tego wymaga.",
       },
+      {
+        title: "Kiedy warto zadzwonić, zanim podpiszesz",
+        text: "Najwięcej pieniędzy oszczędza rozmowa przed decyzją, a nie korekta po fakcie. Klienci, których księgi prowadzimy, konsultują takie sprawy w ramach bieżącej współpracy.",
+        bullets: ["Kupujesz samochód lub drogi sprzęt i wybierasz finansowanie", "Dostajesz pismo z urzędu skarbowego albo ZUS", "Podpisujesz umowę z kontrahentem zagranicznym", "Planujesz zatrudnienie lub zmianę formy współpracy z zespołem", "Zbliżasz się do limitu, który zmienia Twoje obowiązki podatkowe"],
+      },
     ],
     faq: [
       { q: "Jak długo trwa przejęcie księgowości?", a: "Zwykle kilka dni roboczych od otrzymania dokumentów z poprzedniego biura. Rozliczenie bieżącego miesiąca odbywa się już u nas." },
@@ -318,6 +358,11 @@ export const services: Service[] = [
       {
         title: "Co dalej",
         text: "Po rejestracji spółka od razu ma obowiązki: pełne księgi, sprawozdanie finansowe i comiesięczne deklaracje. Dlatego rejestrację najwygodniej połączyć z pakietem księgowości dla spółek.",
+      },
+      {
+        title: "Co przygotować przed rejestracją",
+        text: "Rejestracja idzie szybko, gdy podstawowe decyzje są podjęte wcześniej. Na pierwszej rozmowie przechodzimy przez tę listę i podpowiadamy, co wybrać.",
+        bullets: ["Nazwa spółki i adres siedziby", "Wspólnicy, podział udziałów i wysokość kapitału (minimum 5 000 zł)", "Skład zarządu i sposób reprezentacji", "Przedmiot działalności według kodów PKD", "Profil zaufany lub podpis kwalifikowany każdej osoby podpisującej umowę w S24"],
       },
     ],
     faq: [
@@ -370,6 +415,11 @@ export const services: Service[] = [
         title: "Dla kogo",
         text: "Dla biur rachunkowych, które chcą skrócić czas księgowania powtarzalnych dokumentów, oraz dla firm z własną księgowością na InsERT nexo. Pracujemy zdalnie, więc lokalizacja nie ma znaczenia.",
       },
+      {
+        title: "Czego potrzebujemy na start",
+        text: "Schematy budujemy na Twoim planie kont i Twoich dokumentach, dlatego zaczynamy od krótkiej analizy. Pracujemy zdalnie, na kopii podmiotu albo przez bezpieczne połączenie z Twoim stanowiskiem.",
+        bullets: ["Plan kont i zasady z polityki rachunkowości", "Po kilka przykładowych dokumentów każdego typu", "Lista wyjątków: konta analityczne, MPK, stawki i kursy", "Dostęp zdalny lub kopia bazy do testów"],
+      },
     ],
     faq: [
       { q: "Ile kosztuje przygotowanie schematu dekretacji?", a: "Wycena zależy od liczby schematów i stopnia skomplikowania planu kont. Po krótkiej rozmowie i przeglądzie bazy podajemy stałą cenę za cały zakres." },
@@ -403,6 +453,11 @@ export const services: Service[] = [
       {
         title: "Bezpieczeństwo danych",
         text: "Dokumenty przechowujemy w szyfrowanym archiwum z kontrolą dostępu. Z każdym klientem zawieramy umowę powierzenia przetwarzania danych osobowych.",
+      },
+      {
+        title: "Dla kogo jest księgowość online",
+        text: "Księgowość przez internet sprawdza się wszędzie tam, gdzie dokumenty i tak powstają elektronicznie. Obsługujemy w ten sposób firmy z całej Polski, w tym sprzedawców internetowych.",
+        bullets: ["Firmy usługowe i freelancerzy wystawiający kilka faktur w miesiącu", "Sklepy internetowe i sprzedawcy na platformach: rozliczamy sprzedaż wysyłkową i prowizje", "Spółki z zespołem pracującym zdalnie", "Przedsiębiorcy, którzy często są w trasie lub za granicą"],
       },
     ],
     faq: [

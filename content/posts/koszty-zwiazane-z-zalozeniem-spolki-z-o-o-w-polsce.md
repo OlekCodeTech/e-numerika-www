@@ -3,7 +3,8 @@ title: "Koszty związane z założeniem spółki z o.o. w Polsce"
 date: "2026-03-31"
 updated: "2026-03-31"
 categories: ["Spółki i działalność gospodarcza"]
-seoTitle: "Koszty założenia spółki z o.o. – ile to kosztuje?"
+seoTitle: "Koszty założenia spółki z o.o. – ile kosztuje rejestracja"
+seoDescription: "Ile kosztuje założenie spółki z o.o.? Opłaty przy rejestracji w S24 i u notariusza, kapitał zakładowy, PCC oraz koszty prowadzenia spółki po rejestracji."
 excerpt: "Zakładanie spółki z o.o. wiąże się z różnorodnymi kosztami. Sprawdź, jakie opłaty są nieuniknione i jak można je obniżyć."
 image: "/images/blog/koszty-zwiazane-z-zalozeniem-spolki-z-o-o-w-polsce.webp"
 ---

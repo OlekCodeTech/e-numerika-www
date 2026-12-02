@@ -1,3 +1,4 @@
+import { services } from "@/data/services";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -37,6 +38,23 @@ const organization = {
   priceRange: `od ${packs.jdg[0].price} zł netto / mies.`,
   address: { "@type": "PostalAddress", streetAddress: site.street, postalCode: site.postal, addressLocality: site.city, addressRegion: site.region, addressCountry: "PL" },
   areaServed: [...cities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Polska" }],
+  knowsLanguage: "pl",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Usługi księgowe i kadrowe",
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${siteUrl}/${s.slug}/` } })),
+  },
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#witryna`,
+  url: siteUrl,
+  name: "E-Numerika",
+  alternateName: ["E-Numerika biuro rachunkowe", "e-numerika.pl"],
+  inLanguage: "pl-PL",
+  publisher: { "@id": `${siteUrl}/#firma` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -50,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="tresc">{children}</main>
         <Footer />
         <JsonLd data={organization} />
+        <JsonLd data={website} />
       </body>
     </html>
   );

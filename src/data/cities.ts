@@ -7,7 +7,7 @@ export type City = {
   from: string;
   region: string;
   /** jak obsługujemy: przy siedzibie, z dojazdem czy zdalnie */
-  mode: "siedziba" | "blisko" | "dojazd";
+  mode: "siedziba" | "blisko" | "dojazd" | "online";
   metaTitle: string;
   metaDescription: string;
   intro: string;
@@ -207,6 +207,33 @@ export const cities: City[] = [
     faq: [
       { q: "Czy obsługa online jest bezpieczna?", a: "Tak. Dokumenty trafiają do szyfrowanego archiwum, a dostęp ma wyłącznie klient i jego księgowa. Podpisujemy też umowę powierzenia danych." },
       { q: "Czy pomagacie przy zakładaniu firmy?", a: "Tak. Przeprowadzamy przez rejestrację działalności lub spółki i wybór formy opodatkowania." },
+    ],
+  },
+  {
+    slug: "biuro-rachunkowe-bobowicko",
+    name: "Bobowicko",
+    loc: "w Bobowicku",
+    from: "z Bobowicka i Międzyrzecza",
+    region: "lubuskie",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Bobowicko, Międzyrzecz – księgowość online",
+    metaDescription: "Usługi księgowe dla firm z Bobowicka i Międzyrzecza: KPiR, ryczałt, pełna księgowość spółek, kadry i płace. Obsługa online, stała cena od 200 zł netto.",
+    intro: "Prowadzimy księgowość firm z Bobowicka, Międzyrzecza i okolic w pełni online. Dokumenty przesyłasz przez internet, a po drugiej stronie masz jedną, dedykowaną księgową.",
+    local: [
+      {
+        title: "Usługi księgowe bez dojazdów",
+        text: "Nie musisz wozić segregatorów do biura. Faktury fotografujesz telefonem albo wgrywasz jako pliki, umowę podpisujesz elektronicznie, a o podatkach informujemy mailowo przed terminem płatności.",
+      },
+      {
+        title: "Biuro księgowe dla małych firm i spółek",
+        text: "Pracujemy z jednoosobowymi działalnościami na KPiR i ryczałcie oraz ze spółkami z o.o., które potrzebują pełnej księgowości. Reprezentujemy klientów przed urzędem skarbowym i ZUS na podstawie pełnomocnictw składanych elektronicznie.",
+      },
+    ],
+    nearby: ["Międzyrzecz", "Kęszyca", "Kursko", "Skwierzyna", "Pszczew", "Trzciel"],
+    faq: [
+      { q: "Czy biuro ma oddział w Bobowicku?", a: "Nie. Biuro mieści się w Bezrzeczu pod Szczecinem, a firmy z Bobowicka i Międzyrzecza obsługujemy zdalnie. Kontakt odbywa się telefonicznie, mailowo i na wideorozmowach." },
+      { q: "Ile kosztuje księgowość online?", a: "Tyle samo co stacjonarna: jednoosobowa działalność od 200 zł netto, spółka z o.o. od 320 zł netto miesięcznie. Cena zależy od liczby dokumentów." },
+      { q: "Czy przejmiecie księgi w trakcie roku?", a: "Tak. Odbieramy dokumentację od poprzedniego biura, weryfikujemy salda i kontynuujemy rozliczenia bez przerwy." },
     ],
   },
 ];

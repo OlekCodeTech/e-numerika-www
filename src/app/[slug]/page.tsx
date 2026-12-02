@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock, MapPin, RefreshCw } from "lucide-react";
 import Faq from "@/components/Faq";
 import { Photo } from "@/components/HeroArt";
-import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
+import JsonLd, { breadcrumbSchema, faqSchema } from "@/components/JsonLd";
+import { AreaLinks, PostLinks, ServiceLinks } from "@/components/seo-blocks";
 import { CtaBand, PageHero, PostCard, ServiceCard, ServiceIcon } from "@/components/blocks";
 import { Breadcrumbs, Button, CheckList, Container, SectionHead } from "@/components/ui";
 import { cities, getCity, type City } from "@/data/cities";
 import { packs } from "@/data/pricing";
+import { postsForService, servicesForPost } from "@/data/related";
 import { getService, services, type Service } from "@/data/services";
 import { site } from "@/data/site";
 import { formatDate, getAllPosts, getPost, type Post } from "@/lib/posts";
@@ -65,10 +67,24 @@ function ServiceView({ s }: { s: Service }) {
   const [photo, photoAlt] = servicePhoto[s.slug] ?? ["ksiegowa-przy-biurku", s.name];
   const related = services.filter((x) => x.slug !== s.slug && x.group === s.group).slice(0, 3);
   const others = related.length >= 2 ? related : services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const posts = postsForService(s.slug);
+  const priced = s.group === "ksiegowosc";
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.h1,
+    alternateName: s.name,
+    description: s.metaDescription,
+    url: `${siteUrl}/${s.slug}/`,
+    serviceType: s.name,
+    provider: { "@id": `${siteUrl}/#firma` },
+    areaServed: [...cities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Polska" }],
+    ...(priced ? { offers: { "@type": "AggregateOffer", priceCurrency: "PLN", lowPrice: packs.jdg[0].price, offerCount: packs.jdg.length + packs.spolka.length, url: `${siteUrl}/uslugi-ksiegowe-cennik/` } } : {}),
+  };
   return (
     <>
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: "Oferta", path: "/oferta/" }, { name: s.name, path: `/${s.slug}/` }])} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.metaDescription, url: `${siteUrl}/${s.slug}/`, provider: { "@id": `${siteUrl}/#firma` }, areaServed: "PL", serviceType: s.name }} />
+      <JsonLd data={serviceLd} />
       <PageHero>
         <Breadcrumbs items={[{ name: "Oferta", href: "/oferta/" }, { name: s.short }]} />
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
@@ -148,8 +164,16 @@ function ServiceView({ s }: { s: Service }) {
               <ServiceCard key={o.slug} s={o} />
             ))}
           </div>
+          <ServiceLinks exclude={[s.slug, ...others.map((o) => o.slug)]} />
+          {posts.length > 0 && (
+            <div className="mt-16 max-w-4xl">
+              <h2 className="text-[1.9rem] sm:text-[2.2rem]">Przeczytaj na blogu</h2>
+              <PostLinks slugs={posts} />
+            </div>
+          )}
         </Container>
       </section>
+      <AreaLinks title={`${s.short} – gdzie działamy`} />
       <CtaBand className="pt-0 sm:pt-0" />
     </>
   );
@@ -157,10 +181,26 @@ function ServiceView({ s }: { s: Service }) {
 
 function CityView({ c }: { c: City }) {
   const main = ["ksiegowosc-jdg", "ksiegowosc-spolki-z-oo", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "zakladanie-spolek-z-oo", "biuro-rachunkowe-online"].map((s) => getService(s)!);
-  const modeText = { siedziba: "Siedziba biura", blisko: "Biuro w pobliżu i obsługa online", dojazd: "Obsługa online i spotkania na miejscu" }[c.mode];
+  const modeText = { siedziba: "Siedziba biura", blisko: "Biuro w pobliżu i obsługa online", dojazd: "Obsługa online i spotkania na miejscu", online: "Obsługa online" }[c.mode];
+  const remote = c.mode === "dojazd" || c.mode === "online";
+  const cityLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Biuro rachunkowe ${c.name}`,
+    description: c.metaDescription,
+    url: `${siteUrl}/${c.slug}/`,
+    serviceType: "Usługi księgowe i kadrowo-płacowe",
+    provider: { "@id": `${siteUrl}/#firma` },
+    areaServed: [{ "@type": "City", name: c.name }, ...c.nearby.map((n) => ({ "@type": "Place", name: n }))],
+    offers: { "@type": "AggregateOffer", priceCurrency: "PLN", lowPrice: packs.jdg[0].price, offerCount: packs.jdg.length + packs.spolka.length, url: `${siteUrl}/uslugi-ksiegowe-cennik/` },
+  };
+  const start = remote
+    ? ["Dzwonisz lub wysyłasz formularz. Pytamy o formę działalności, liczbę dokumentów i pracowników.", "Dostajesz cenę pakietu i umowę do podpisu elektronicznego.", "Składamy pełnomocnictwa do urzędu skarbowego i ZUS oraz odbieramy dokumenty od poprzedniego biura.", "Od najbliższego miesiąca przesyłasz faktury online, a my rozliczamy podatki."]
+    : ["Dzwonisz, piszesz albo umawiasz spotkanie w biurze w Bezrzeczu.", "Dostajesz cenę pakietu i umowę: do podpisu na miejscu lub elektronicznie.", "Składamy pełnomocnictwa do urzędu skarbowego i ZUS oraz odbieramy dokumenty od poprzedniego biura.", "Od najbliższego miesiąca przekazujesz faktury online lub osobiście, a my rozliczamy podatki."];
   return (
     <>
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: `Biuro rachunkowe ${c.name}`, path: `/${c.slug}/` }])} />
+      <JsonLd data={cityLd} />
       <PageHero>
         <Breadcrumbs items={[{ name: `Biuro rachunkowe ${c.name}` }]} />
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
@@ -177,7 +217,7 @@ function CityView({ c }: { c: City }) {
             </Button>
           </div>
          </div>
-         <Photo name={c.mode === "dojazd" ? "faktura-zdjecie-telefonem" : "ksiegowa-przy-biurku"} alt={`Księgowość dla firm ${c.from}`} priority />
+         <Photo name={remote ? "faktura-zdjecie-telefonem" : "ksiegowa-przy-biurku"} alt={`Księgowość dla firm ${c.from}`} priority />
         </div>
       </PageHero>
 
@@ -200,6 +240,17 @@ function CityView({ c }: { c: City }) {
                   Pełny cennik
                 </Button>
               </div>
+            </div>
+            <div>
+              <h2 className="text-[1.9rem] sm:text-[2.2rem]">Jak zacząć współpracę {c.loc}</h2>
+              <ol className="mt-6 space-y-4">
+                {start.map((t, i) => (
+                  <li key={t} className="flex gap-4 text-lg">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display text-base font-bold text-white">{i + 1}</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
@@ -239,6 +290,7 @@ function CityView({ c }: { c: City }) {
               <ServiceCard key={s.slug} s={s} />
             ))}
           </div>
+          <ServiceLinks exclude={main.map((m) => m.slug)} />
         </Container>
       </section>
 
@@ -248,17 +300,23 @@ function CityView({ c }: { c: City }) {
           <div className="mt-8">
             <Faq items={c.faq} />
           </div>
+          <div className="mt-14">
+            <h2 className="text-[1.9rem] sm:text-[2.2rem]">Poradniki dla firm {c.from}</h2>
+            <PostLinks />
+          </div>
         </Container>
       </section>
+      <AreaLinks exclude={c.slug} title="Inne miejscowości, w których pracujemy" />
       <CtaBand className="pt-0 sm:pt-0" />
     </>
   );
 }
 
 function PostView({ post }: { post: Post }) {
-  const related = getAllPosts()
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+  const rest = getAllPosts().filter((p) => p.slug !== post.slug);
+  const sameCat = rest.filter((p) => p.categories.some((c) => post.categories.includes(c)));
+  const related = [...sameCat, ...rest.filter((p) => !sameCat.includes(p))].slice(0, 3);
+  const postServices = servicesForPost(post.slug).map((x) => getService(x)).filter((x): x is Service => Boolean(x));
   const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -274,11 +332,12 @@ function PostView({ post }: { post: Post }) {
   return (
     <>
       <JsonLd data={article} />
+      {post.faq.length > 0 && <JsonLd data={faqSchema(post.faq)} />}
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: "Blog", path: "/porady-dla-przedsiebiorcow/" }, { name: post.title, path: `/${post.slug}/` }])} />
       <article>
         <PageHero>
           <div className="mx-auto max-w-3xl">
-            <Link href="/porady-dla-przedsiebiorcow/" className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-teal">
+            <Link href="/porady-dla-przedsiebiorcow/" className="flex w-fit items-center gap-2 text-sm font-semibold text-navy hover:text-teal">
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Wszystkie artykuły
             </Link>
@@ -335,6 +394,17 @@ function PostView({ post }: { post: Post }) {
           </div>
         </Container>
       </article>
+
+      <section className="border-t border-line py-16 sm:py-20">
+        <Container>
+          <SectionHead eyebrow="Usługi" title="W tym temacie możemy pomóc" />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {postServices.map((x) => (
+              <ServiceCard key={x.slug} s={x} />
+            ))}
+          </div>
+        </Container>
+      </section>
 
       <section className="border-t border-line bg-paper-2/60 py-16 sm:py-20">
         <Container>

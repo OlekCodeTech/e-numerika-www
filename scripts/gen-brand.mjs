@@ -32,4 +32,5 @@ await sharp(Buffer.from(logoH("kolor", { bg: C.white }).svg), { density: 600 }).
 await sharp(Buffer.from(tileSvg({}, 512))).png().toFile("public/logo-512.png");
 await sharp(Buffer.from(tileSvg({ rx: 0 }, 180))).png().toFile("src/app/apple-icon.png");
 fs.writeFileSync("src/app/icon.svg", tileSvg({}, 48).replace(' width="48" height="48"', "") + "\n");
+// stopka-logo.png dla stopek e-mail dogenerowuje scripts/gen-stopki.mjs (ten skrypt czyści folder)
 console.log("pakiet logo gotowy:", fs.readdirSync(`${out}/svg`).length, "SVG,", fs.readdirSync(`${out}/png`).length, "PNG");

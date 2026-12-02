@@ -1,3 +1,4 @@
+import { AreaLinks } from "@/components/seo-blocks";
 import { CtaBand, PageHero, ServiceCard } from "@/components/blocks";
 import { Photo } from "@/components/HeroArt";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
@@ -8,8 +9,8 @@ import { siteUrl } from "@/lib/utils";
 
 export const metadata = pageMeta({
   path: "/oferta/",
-  title: "Oferta biura rachunkowego – usługi księgowe i kadrowe",
-  description: "Oferta E-Numerika: księgowość JDG i spółek, kadry i płace, sprawozdania finansowe, zakładanie spółek, wsparcie podatkowe oraz schematy dekretacji Rewizor nexo.",
+  title: "Usługi księgowe dla firm – oferta biura rachunkowego",
+  description: "Kompleksowe usługi księgowe dla firm: księgowość JDG i spółek z o.o., kadry i płace, sprawozdania finansowe, zakładanie spółek i wdrożenia Rewizor nexo.",
 });
 
 export default function OfferPage() {
@@ -46,6 +47,7 @@ export default function OfferPage() {
           </Container>
         </section>
       ))}
+      <AreaLinks />
       <CtaBand />
     </>
   );
