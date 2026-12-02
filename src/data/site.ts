@@ -1,6 +1,8 @@
 export const site = {
   name: "E-Numerika",
-  legalName: "E-Numerika Biuro Rachunkowe",
+  legalName: "E-Numerika sp. z o.o.",
+  /** wspólniczki spółki */
+  owners: ["Kornelia Olek", "Lubomira Korzeniewska"],
   tagline: "Biuro rachunkowe online",
   url: "https://e-numerika.pl",
   phone: "+48 666 665 612",

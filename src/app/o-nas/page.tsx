@@ -95,6 +95,7 @@ export default function AboutPage() {
             <dl className="mt-5 space-y-3">
               {[
                 ["Nazwa", site.legalName],
+                ["Wspólniczki", site.owners.join(", ")],
                 ["Adres", `${site.street}, ${site.postal} ${site.city}`],
                 ["NIP", site.nip],
                 ["REGON", site.regon],

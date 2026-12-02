@@ -7,7 +7,7 @@ Dbamy o prywatność osób odwiedzających serwis e-numerika.pl. Poniżej wyjaś
 
 ## 1. Administrator danych
 
-Administratorem danych osobowych jest biuro rachunkowe E-Numerika z siedzibą przy ul. Korzennej 23, 72-003 Bezrzecze, NIP 8513329867, REGON 541640077.
+Administratorem danych osobowych jest E-Numerika spółka z ograniczoną odpowiedzialnością z siedzibą w Bezrzeczu, ul. Korzenna 23, 72-003 Bezrzecze, NIP 8513329867, REGON 541640077. W sprawach dotyczących danych osobowych możesz pisać na adres biuro@e-numerika.pl.
 
 Kontakt w sprawach dotyczących danych osobowych: [biuro@e-numerika.pl](mailto:biuro@e-numerika.pl), tel. +48 666 665 612.
 

@@ -3,7 +3,7 @@ title: "Polityka cookies"
 updated: "2026-12-02"
 ---
 
-Ta strona wyjaśnia, jakich plików cookie i podobnych technologii używa serwis e-numerika.pl, w jakim celu oraz jak możesz zmienić swoje ustawienia. Administratorem danych jest E-Numerika Biuro Rachunkowe, ul. Korzenna 23, 72-003 Bezrzecze. Pozostałe informacje o przetwarzaniu danych znajdziesz w [polityce prywatności](/polityka-prywatnosci/).
+Ta strona wyjaśnia, jakich plików cookie i podobnych technologii używa serwis e-numerika.pl, w jakim celu oraz jak możesz zmienić swoje ustawienia. Administratorem danych jest E-Numerika spółka z ograniczoną odpowiedzialnością, ul. Korzenna 23, 72-003 Bezrzecze, NIP 8513329867. Pozostałe informacje o przetwarzaniu danych znajdziesz w [polityce prywatności](/polityka-prywatnosci/).
 
 ## 1. Czym są pliki cookie
 
