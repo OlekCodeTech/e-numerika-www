@@ -1,7 +1,7 @@
 export const site = {
   name: "E-Numerika",
   legalName: "E-Numerika Biuro Rachunkowe",
-  tagline: "Biuro rachunkowe online i stacjonarnie",
+  tagline: "Biuro rachunkowe online",
   url: "https://e-numerika.pl",
   phone: "+48 666 665 612",
   phoneHref: "tel:+48666665612",

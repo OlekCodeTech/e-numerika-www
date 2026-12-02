@@ -7,7 +7,7 @@ import { services } from "@/data/services";
 import { getAllPosts } from "@/lib/posts";
 
 /** Linki do stron lokalnych – sekcja „gdzie działamy” na podstronach. */
-export function AreaLinks({ title = "Biuro rachunkowe dla firm z Twojego miasta", lead = "Biuro prowadzimy w Bezrzeczu pod Szczecinem. Firmy z pozostałych miejscowości obsługujemy online, z dedykowaną księgową i tym samym cennikiem.", exclude, className = "" }: { title?: string; lead?: string; exclude?: string; className?: string }) {
+export function AreaLinks({ title = "Biuro rachunkowe dla firm z Twojego miasta", lead = "Wszystkich klientów obsługujemy wyłącznie online: z dedykowaną księgową i tym samym cennikiem, niezależnie od miasta.", exclude, className = "" }: { title?: string; lead?: string; exclude?: string; className?: string }) {
   return (
     <section className={`border-t border-line py-16 sm:py-20 ${className}`}>
       <Container>
@@ -75,7 +75,7 @@ export function PostLinks({ slugs, limit = 3 }: { slugs?: string[]; limit?: numb
 }
 
 /** Kafle branż – „księgowość dla …”. */
-export function IndustryLinks({ exclude, title = "Księgowość dopasowana do branży", lead = "Każda branża ma swoje stawki VAT, obowiązki i typowe pułapki. Zobacz, jak prowadzimy księgowość w Twojej.", className = "" }: { exclude?: string; title?: string; lead?: string; className?: string }) {
+export function IndustryLinks({ exclude, title = "Specjalizacja: budownictwo i deweloperzy", lead = "Najlepiej znamy firmy budowlane i deweloperów, ale prowadzimy też księgowość w innych branżach. Każda ma swoje stawki VAT, obowiązki i typowe pułapki.", className = "" }: { exclude?: string; title?: string; lead?: string; className?: string }) {
   return (
     <section className={`border-t border-line py-16 sm:py-20 ${className}`}>
       <Container>
@@ -85,12 +85,13 @@ export function IndustryLinks({ exclude, title = "Księgowość dopasowana do br
             .filter((i) => i.slug !== exclude)
             .map((i) => (
               <li key={i.slug}>
-                <Link href={`/${i.slug}/`} className="card group flex h-full items-center justify-between gap-4 p-6 transition-colors hover:border-navy/40">
+                <Link href={`/${i.slug}/`} className={`group flex h-full items-center justify-between gap-4 rounded-[1.75rem] border p-6 transition-colors ${i.focus ? "on-dark border-navy bg-navy text-white hover:bg-navy-2" : "border-line bg-card hover:border-navy/40"}`}>
                   <span>
-                    <span className="block font-display text-xl font-bold text-ink group-hover:text-teal">{i.name}</span>
-                    <span className="mt-1 block text-[0.95rem] text-muted">Księgowość {i.forWhom}</span>
+                    {i.focus && <span className="mb-2 inline-block rounded-full bg-sky px-2.5 py-0.5 text-xs font-bold text-navy">Specjalizacja</span>}
+                    <span className={`block font-display text-xl font-bold ${i.focus ? "text-white" : "text-ink group-hover:text-teal"}`}>{i.name}</span>
+                    <span className={`mt-1 block text-[0.95rem] ${i.focus ? "text-white/70" : "text-muted"}`}>Księgowość {i.forWhom}</span>
                   </span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-teal transition-transform group-hover:translate-x-1" aria-hidden />
+                  <ArrowRight className={`h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 ${i.focus ? "text-sky" : "text-teal"}`} aria-hidden />
                 </Link>
               </li>
             ))}

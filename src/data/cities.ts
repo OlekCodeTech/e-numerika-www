@@ -1,3 +1,5 @@
+import { jdgFrom, spolkaFrom } from "@/data/pricing";
+
 export type City = {
   slug: string;
   name: string;
@@ -6,8 +8,8 @@ export type City = {
   /** dopełniacz: „ze Szczecina” */
   from: string;
   region: string;
-  /** jak obsługujemy: przy siedzibie, z dojazdem czy zdalnie */
-  mode: "siedziba" | "blisko" | "dojazd" | "online";
+  /** wszystkie lokalizacje obsługujemy wyłącznie online (decyzja biura z 12.2026) */
+  mode: "online";
   metaTitle: string;
   metaDescription: string;
   intro: string;
@@ -16,6 +18,9 @@ export type City = {
   faq: { q: string; a: string }[];
 };
 
+const price = `Tyle samo co wszyscy nasi klienci: spółka z o.o. od ${spolkaFrom} zł netto, jednoosobowa działalność od ${jdgFrom} zł netto miesięcznie. Cena zależy od liczby dokumentów, a program do wystawiania faktur jest w cenie.`;
+const onlineFaq = { q: "Czy mogę przyjechać do biura?", a: "Obsługujemy klientów wyłącznie online. Dokumenty przesyłasz przez internet, umowę podpisujesz elektronicznie, a z księgową rozmawiasz telefonicznie lub na wideo. Dzięki temu nie tracisz czasu na dojazdy." };
+
 export const cities: City[] = [
   {
     slug: "biuro-rachunkowe-szczecin",
@@ -23,29 +28,29 @@ export const cities: City[] = [
     loc: "w Szczecinie",
     from: "ze Szczecina",
     region: "zachodniopomorskie",
-    mode: "blisko",
-    metaTitle: "Biuro rachunkowe Szczecin – księgowość od 200 zł",
-    metaDescription: "Biuro rachunkowe dla firm ze Szczecina: księgowość JDG i spółek, kadry i płace, sprawozdania. Biuro w Bezrzeczu, 15 minut od centrum, obsługa także online.",
-    intro: "Prowadzimy księgowość firm ze Szczecina i okolic. Biuro mieści się w Bezrzeczu, tuż za zachodnią granicą miasta, więc dokumenty możesz przywieźć osobiście albo przesłać przez internet.",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Szczecin – księgowość online dla firm",
+    metaDescription: `Biuro rachunkowe online dla firm ze Szczecina: księgowość spółek z o.o. od ${spolkaFrom} zł i JDG od ${jdgFrom} zł netto, kadry i płace. Bez dojazdów, z dedykowaną księgową.`,
+    intro: "Prowadzimy księgowość firm ze Szczecina wyłącznie online. Dokumenty przesyłasz przez internet, a po drugiej stronie masz jedną, dedykowaną księgową, która zna Twoją firmę.",
     local: [
       {
-        title: "Blisko, ale bez stania w korkach",
-        text: "Z Pogodna, Gumieniec, Krzekowa czy Głębokiego dojedziesz do nas w kilkanaście minut. Klienci z Prawobrzeża i centrum najczęściej wybierają obsługę online i spotykają się z nami tylko wtedy, gdy sami tego chcą.",
+        title: "Księgowość online, bez dojazdów",
+        text: "Nie musisz jeździć z segregatorami przez miasto. Faktury fotografujesz telefonem albo wgrywasz jako pliki, umowę podpisujesz elektronicznie, a o podatkach dostajesz informację przed terminem płatności.",
       },
       {
         title: "Znamy szczecińskie urzędy",
         text: "Reprezentujemy klientów przed urzędami skarbowymi w Szczecinie oraz oddziałem ZUS. Pełnomocnictwa składamy elektronicznie, dlatego nie musisz nigdzie jeździć ani stać w kolejkach.",
       },
       {
-        title: "Dla kogo pracujemy w Szczecinie",
-        text: "Obsługujemy firmy usługowe, handlowe i budowlane, sklepy internetowe, specjalistów IT na B2B oraz spółki, które dopiero zaczynają. Przejmujemy też księgi od innych biur w trakcie roku.",
+        title: "Spółki z o.o. i firmy budowlane",
+        text: "Najczęściej prowadzimy księgowość spółek z o.o., w tym spółek, które sami zakładamy, oraz firm budowlanych i deweloperskich. Przejmujemy też księgi od innych biur w trakcie roku.",
       },
     ],
     nearby: ["Bezrzecze", "Mierzyn", "Dobra", "Police", "Przecław", "Warzymice", "Kołbaskowo", "Stargard", "Goleniów"],
     faq: [
-      { q: "Ile kosztuje biuro rachunkowe w Szczecinie?", a: "U nas pakiety dla jednoosobowej działalności zaczynają się od 200 zł netto, a dla spółek z o.o. od 320 zł netto miesięcznie. Cena zależy od liczby dokumentów, a dokładną kwotę policzysz w kalkulatorze." },
-      { q: "Gdzie mieści się biuro?", a: "Przy ul. Korzennej 23 w Bezrzeczu, gmina Dobra. To bezpośrednie sąsiedztwo Szczecina od strony Krzekowa i Głębokiego." },
-      { q: "Czy muszę przyjeżdżać z dokumentami?", a: "Nie. Faktury i wyciągi możesz przesyłać online. Spotkania osobiste umawiamy wtedy, gdy są potrzebne." },
+      { q: "Ile kosztuje biuro rachunkowe w Szczecinie?", a: price },
+      onlineFaq,
+      { q: "Czy pomożecie założyć spółkę w Szczecinie?", a: "Tak. Spółkę z o.o. zakładamy za 1 zł netto przy podpisaniu umowy na prowadzenie jej księgowości. Rejestracja odbywa się online, w systemie S24." },
     ],
   },
   {
@@ -54,14 +59,14 @@ export const cities: City[] = [
     loc: "w Wieluniu",
     from: "z Wielunia",
     region: "łódzkie",
-    mode: "dojazd",
-    metaTitle: "Biuro rachunkowe Wieluń – księgowość online i spotkania",
-    metaDescription: "Księgowość dla firm z Wielunia i powiatu wieluńskiego: JDG, spółki z o.o., kadry i płace. Obsługa online ze spotkaniami na miejscu po umówieniu. Od 200 zł netto.",
-    intro: "Obsługujemy przedsiębiorców z Wielunia i powiatu wieluńskiego. Księgowość prowadzimy zdalnie, a z klientami spotykamy się w Wieluniu po wcześniejszym umówieniu terminu.",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Wieluń – księgowość online dla firm",
+    metaDescription: `Księgowość online dla firm z Wielunia i powiatu wieluńskiego: spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace. Dedykowana księgowa, bez dojazdów.`,
+    intro: "Obsługujemy przedsiębiorców z Wielunia i powiatu wieluńskiego wyłącznie online. Całą współpracę prowadzimy przez internet, telefon i wideorozmowy.",
     local: [
       {
         title: "Jak pracujemy z firmami z Wielunia",
-        text: "Dokumenty przesyłasz przez internet, a z księgową rozmawiasz telefonicznie lub na wideo. Gdy trzeba podpisać umowę, omówić bilans albo po prostu się poznać, umawiamy spotkanie na miejscu w Wieluniu.",
+        text: "Dokumenty przesyłasz przez internet, a z księgową rozmawiasz telefonicznie lub na wideo. Umowę i pełnomocnictwa podpisujesz elektronicznie, więc nie musisz nigdzie jechać.",
       },
       {
         title: "Rozliczenia w wieluńskim urzędzie skarbowym",
@@ -69,13 +74,13 @@ export const cities: City[] = [
       },
       {
         title: "Lokalne firmy, które znamy",
-        text: "Powiat wieluński to wiele firm rodzinnych: handel, budownictwo, transport, rolnictwo i usługi. Wiemy, z czym mierzą się na co dzień, na przykład z rozliczaniem samochodów, pracowników sezonowych i sprzedaży mieszanej.",
+        text: "Powiat wieluński to wiele firm rodzinnych: budownictwo, handel, transport i usługi. Wiemy, z czym mierzą się na co dzień, na przykład z rozliczaniem samochodów, pracowników sezonowych i sprzedaży mieszanej.",
       },
     ],
     nearby: ["Wieruszów", "Pajęczno", "Sieradz", "Praszka", "Działoszyn", "Czarnożyły", "Biała", "Osjaków", "Pątnów"],
     faq: [
-      { q: "Czy macie biuro stacjonarne w Wieluniu?", a: "Siedziba biura znajduje się w Bezrzeczu pod Szczecinem. Firmy z Wielunia obsługujemy zdalnie i spotykamy się z nimi na miejscu po umówieniu terminu." },
-      { q: "Ile kosztuje księgowość dla firmy z Wielunia?", a: "Tyle samo, co dla wszystkich naszych klientów: od 200 zł netto dla JDG i od 320 zł netto dla spółki z o.o. Dojazd na umówione spotkanie nie zwiększa abonamentu." },
+      { q: "Czy macie biuro stacjonarne w Wieluniu?", a: "Nie. Firmy z Wielunia obsługujemy wyłącznie online, tak samo jak wszystkich naszych klientów. Kontakt z księgową odbywa się telefonicznie, mailowo i na wideorozmowach." },
+      { q: "Ile kosztuje księgowość dla firmy z Wielunia?", a: price },
       { q: "Jak przekazać dokumenty?", a: "Najwygodniej przez system online lub zdjęciem z telefonu. Papierowe oryginały zostają u Ciebie, a kopie są dostępne w archiwum online." },
     ],
   },
@@ -85,23 +90,24 @@ export const cities: City[] = [
     loc: "w Bezrzeczu",
     from: "z Bezrzecza",
     region: "zachodniopomorskie",
-    mode: "siedziba",
-    metaTitle: "Biuro rachunkowe Bezrzecze, Mierzyn, Dobra – E-Numerika",
-    metaDescription: "Biuro rachunkowe w Bezrzeczu przy ul. Korzennej 23. Księgowość dla firm z Bezrzecza, Mierzyna, Dobrej i Wołczkowa: JDG, spółki, kadry i płace. Od 200 zł netto.",
-    intro: "Tu mamy siedzibę: ul. Korzenna 23 w Bezrzeczu. Prowadzimy księgowość firm z gminy Dobra, w tym z Mierzyna, Dobrej, Wołczkowa i Dołuj.",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Bezrzecze, Mierzyn, Dobra – księgowość online",
+    metaDescription: `Biuro rachunkowe z Bezrzecza: księgowość online dla firm z gminy Dobra, Mierzyna i Wołczkowa. Spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace.`,
+    intro: "Firma ma siedzibę w Bezrzeczu, a księgowość prowadzimy wyłącznie online. Obsługujemy przedsiębiorców z gminy Dobra, w tym z Mierzyna, Dobrej, Wołczkowa i Dołuj.",
     local: [
       {
-        title: "Księgowa po sąsiedzku",
-        text: "Gmina Dobra to jedno z najszybciej rosnących miejsc pod Szczecinem i wiele firm prowadzonych z domu. Zamiast jechać z dokumentami do centrum miasta, możesz załatwić wszystko kilka ulic dalej.",
+        title: "Lokalne biuro, które działa przez internet",
+        text: "Gmina Dobra to jedno z najszybciej rosnących miejsc pod Szczecinem i wiele firm prowadzonych z domu. Dokumenty przesyłasz online, a sprawy załatwiamy telefonicznie i mailowo, bez umawiania wizyt.",
       },
       {
-        title: "Obsługa na miejscu i online",
-        text: "Spotkanie w biurze umawiamy telefonicznie. Na co dzień większość klientów przesyła dokumenty przez internet i dzwoni wtedy, gdy ma pytanie.",
+        title: "Firmy budowlane i deweloperzy",
+        text: "Wokół Szczecina powstaje dużo nowych osiedli. Prowadzimy księgowość firm wykonawczych i deweloperów: rozliczamy stawki VAT w budownictwie mieszkaniowym, zaliczki od nabywców i koszty inwestycji.",
       },
     ],
     nearby: ["Mierzyn", "Dobra", "Wołczkowo", "Dołuje", "Skarbimierzyce", "Szczecin", "Police"],
     faq: [
-      { q: "Jaki jest adres biura?", a: "ul. Korzenna 23, 72-003 Bezrzecze. Prosimy o wcześniejszy kontakt telefoniczny przed wizytą." },
+      { q: "Czy przyjmujecie klientów w Bezrzeczu?", a: "Nie. Siedziba firmy mieści się w Bezrzeczu, ale wszystkich klientów obsługujemy online. Dokumenty przesyłasz przez internet, a z księgową kontaktujesz się telefonicznie lub mailowo." },
+      { q: "Ile kosztuje księgowość?", a: price },
       { q: "Czy obsługujecie firmy zarejestrowane w domu?", a: "Tak. Pomagamy także rozliczyć koszty używania części mieszkania lub domu na potrzeby działalności." },
     ],
   },
@@ -111,24 +117,24 @@ export const cities: City[] = [
     loc: "w Policach",
     from: "z Polic",
     region: "zachodniopomorskie",
-    mode: "blisko",
-    metaTitle: "Biuro rachunkowe Police – księgowość dla firm",
-    metaDescription: "Księgowość dla firm z Polic i powiatu polickiego: JDG, spółki z o.o., kadry i płace. Biuro w Bezrzeczu, kilkanaście kilometrów od Polic. Obsługa online.",
-    intro: "Obsługujemy firmy z Polic i powiatu polickiego. Nasze biuro w Bezrzeczu leży w tym samym powiecie, kilkanaście kilometrów od centrum Polic.",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Police – księgowość online dla firm",
+    metaDescription: `Księgowość online dla firm z Polic i powiatu polickiego: spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace. Dedykowana księgowa, bez dojazdów.`,
+    intro: "Obsługujemy firmy z Polic i powiatu polickiego wyłącznie online. Dokumenty przesyłasz przez internet, a z księgową rozmawiasz telefonicznie lub na wideo.",
     local: [
       {
-        title: "Ten sam powiat, krótki dojazd",
-        text: "Do biura dojedziesz przez Tanowo lub Pilchowo. Jeśli wolisz nie tracić czasu na dojazdy, całą współpracę prowadzimy online.",
+        title: "Cała współpraca przez internet",
+        text: "Umowę i pełnomocnictwa podpisujesz elektronicznie, faktury wgrywasz do systemu albo fotografujesz telefonem, a informację o podatkach dostajesz mailem przed terminem.",
       },
       {
-        title: "Usługi, podwykonawstwo, handel",
-        text: "Pracujemy z firmami usługowymi i podwykonawcami współpracującymi z dużymi zakładami w regionie, a także z lokalnym handlem i gastronomią. Dbamy o terminowe rozliczanie faktur i płynność podatkową.",
+        title: "Usługi, podwykonawstwo, budownictwo",
+        text: "Pracujemy z firmami usługowymi i podwykonawcami współpracującymi z dużymi zakładami w regionie, a także z firmami budowlanymi. Dbamy o terminowe rozliczanie faktur i płynność podatkową.",
       },
     ],
     nearby: ["Tanowo", "Trzebież", "Przęsocin", "Pilchowo", "Nowe Warpno", "Szczecin", "Bezrzecze"],
     faq: [
-      { q: "Czy dojeżdżacie do klientów w Policach?", a: "Spotkania odbywają się zwykle w naszym biurze w Bezrzeczu lub online. W uzasadnionych sytuacjach umawiamy spotkanie u klienta." },
-      { q: "Ile kosztuje księgowość dla firmy z Polic?", a: "Od 200 zł netto dla jednoosobowej działalności i od 320 zł netto dla spółki z o.o. miesięcznie." },
+      onlineFaq,
+      { q: "Ile kosztuje księgowość dla firmy z Polic?", a: price },
     ],
   },
   {
@@ -137,10 +143,10 @@ export const cities: City[] = [
     loc: "w Stargardzie",
     from: "ze Stargardu",
     region: "zachodniopomorskie",
-    mode: "blisko",
+    mode: "online",
     metaTitle: "Biuro rachunkowe Stargard – księgowość online",
-    metaDescription: "Księgowość dla firm ze Stargardu: JDG, spółki z o.o., kadry i płace, sprawozdania finansowe. Obsługa online i spotkania pod Szczecinem. Od 200 zł netto.",
-    intro: "Prowadzimy księgowość przedsiębiorców ze Stargardu i powiatu stargardzkiego. Współpraca odbywa się online, a osobiście spotykamy się w biurze pod Szczecinem.",
+    metaDescription: `Księgowość online dla firm ze Stargardu: spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace, sprawozdania finansowe. Dedykowana księgowa.`,
+    intro: "Prowadzimy księgowość przedsiębiorców ze Stargardu i powiatu stargardzkiego wyłącznie online. Nie musisz nigdzie jeździć: wszystko załatwiamy przez internet i telefon.",
     local: [
       {
         title: "Księgowość bez dojazdów",
@@ -148,12 +154,13 @@ export const cities: City[] = [
       },
       {
         title: "Firmy produkcyjne i usługowe",
-        text: "Obsługujemy zarówno jednoosobowe działalności, jak i spółki związane ze stargardzkimi strefami przemysłowymi: produkcję, logistykę i usługi dla biznesu.",
+        text: "Obsługujemy zarówno spółki z o.o., jak i jednoosobowe działalności związane ze stargardzkimi strefami przemysłowymi: produkcję, logistykę, budownictwo i usługi dla biznesu.",
       },
     ],
     nearby: ["Kobylanka", "Stara Dąbrowa", "Dolice", "Suchań", "Goleniów", "Szczecin"],
     faq: [
-      { q: "Czy mogę podpisać umowę zdalnie?", a: "Tak. Umowę i pełnomocnictwa podpisujemy elektronicznie, bez wizyty w biurze." },
+      { q: "Czy mogę podpisać umowę zdalnie?", a: "Tak. Umowę i pełnomocnictwa podpisujemy elektronicznie. Obsługujemy klientów wyłącznie online, więc wizyta w biurze nie jest potrzebna." },
+      { q: "Ile kosztuje księgowość dla firmy ze Stargardu?", a: price },
       { q: "Jak szybko zaczniecie prowadzić moją księgowość?", a: "Zwykle od najbliższego miesiąca rozliczeniowego. Wcześniej odbieramy dokumentację od poprzedniego biura i sprawdzamy salda." },
     ],
   },
@@ -163,23 +170,24 @@ export const cities: City[] = [
     loc: "w Wieruszowie",
     from: "z Wieruszowa",
     region: "łódzkie",
-    mode: "dojazd",
-    metaTitle: "Biuro rachunkowe Wieruszów – księgowość dla firm",
-    metaDescription: "Księgowość online dla firm z Wieruszowa i okolic: JDG, spółki z o.o., kadry i płace. Spotkania w regionie po umówieniu. Pakiety od 200 zł netto miesięcznie.",
-    intro: "Z firmami z Wieruszowa pracujemy tak samo jak z klientami z sąsiedniego Wielunia: zdalnie na co dzień i osobiście, gdy jest taka potrzeba.",
+    mode: "online",
+    metaTitle: "Biuro rachunkowe Wieruszów – księgowość online dla firm",
+    metaDescription: `Księgowość online dla firm z Wieruszowa i okolic: spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace. Dedykowana księgowa, bez dojazdów.`,
+    intro: "Firmy z Wieruszowa i okolic obsługujemy wyłącznie online. Na co dzień pracujesz z jedną księgową, z którą kontaktujesz się telefonicznie, mailowo lub na wideo.",
     local: [
       {
-        title: "Meble, transport, handel",
-        text: "Powiat wieruszowski stoi branżą meblową, drzewną i transportem. Rozliczamy firmy produkcyjne, przewoźników i handel, w tym transakcje wewnątrzwspólnotowe i delegacje kierowców.",
+        title: "Meble, transport, budownictwo",
+        text: "Powiat wieruszowski stoi branżą meblową, drzewną i transportem. Rozliczamy firmy produkcyjne, przewoźników, budownictwo i handel, w tym transakcje wewnątrzwspólnotowe.",
       },
       {
-        title: "Spotkania w regionie",
-        text: "Przy okazji wizyt w Wieluniu umawiamy także spotkania z klientami z Wieruszowa. Bieżące sprawy załatwiamy telefonicznie i przez internet.",
+        title: "Wszystko przez internet",
+        text: "Umowę i pełnomocnictwa podpisujesz elektronicznie, dokumenty przesyłasz online, a deklaracje wysyłamy do urzędu w Twoim imieniu. Nie musisz nigdzie jechać.",
       },
     ],
     nearby: ["Wieluń", "Galewice", "Bolesławiec", "Sokolniki", "Czastary", "Kępno"],
     faq: [
-      { q: "Czy rozliczacie transport międzynarodowy?", a: "Tak. Księgujemy przewozy krajowe i zagraniczne, rozliczamy VAT od usług transportowych oraz podróże służbowe kierowców." },
+      onlineFaq,
+      { q: "Ile kosztuje księgowość dla firmy z Wieruszowa?", a: price },
       { q: "Jak wygląda pierwszy krok?", a: "Krótka rozmowa telefoniczna, w której poznajemy firmę i liczbę dokumentów. Na tej podstawie proponujemy pakiet i termin przejęcia ksiąg." },
     ],
   },
@@ -189,24 +197,25 @@ export const cities: City[] = [
     loc: "w Sieradzu",
     from: "z Sieradza",
     region: "łódzkie",
-    mode: "dojazd",
+    mode: "online",
     metaTitle: "Biuro rachunkowe Sieradz – księgowość online",
-    metaDescription: "Księgowość online dla firm z Sieradza: KPiR, ryczałt, pełna księgowość spółek, kadry i płace. Dedykowana księgowa i stała cena od 200 zł netto miesięcznie.",
-    intro: "Przedsiębiorcom z Sieradza oferujemy księgowość online z dedykowaną księgową. Sprawy wymagające spotkania łączymy z naszymi wizytami w regionie wieluńskim.",
+    metaDescription: `Księgowość online dla firm z Sieradza: pełna księgowość spółek od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace. Dedykowana księgowa i stała cena.`,
+    intro: "Przedsiębiorcom z Sieradza oferujemy księgowość wyłącznie online, z dedykowaną księgową. Wszystkie sprawy załatwiamy przez internet i telefon.",
     local: [
       {
         title: "Jedna osoba zamiast infolinii",
         text: "Twoje księgi prowadzi konkretna księgowa, która zna Twoją firmę. Dzwonisz bezpośrednio do niej, także wtedy, gdy przyjdzie pismo z Urzędu Skarbowego w Sieradzu.",
       },
       {
-        title: "Dla małych i rosnących firm",
-        text: "Pracujemy z jednoosobowymi działalnościami, które dopiero zaczynają, oraz ze spółkami, które potrzebują pełnej księgowości i comiesięcznych raportów.",
+        title: "Dla spółek i rosnących firm",
+        text: "Pracujemy przede wszystkim ze spółkami z o.o., które potrzebują pełnej księgowości i comiesięcznych raportów, a także z jednoosobowymi działalnościami, które planują przejście do spółki.",
       },
     ],
     nearby: ["Zduńska Wola", "Warta", "Błaszki", "Złoczew", "Burzenin", "Wieluń"],
     faq: [
+      onlineFaq,
       { q: "Czy obsługa online jest bezpieczna?", a: "Tak. Dokumenty trafiają do szyfrowanego archiwum, a dostęp ma wyłącznie klient i jego księgowa. Podpisujemy też umowę powierzenia danych." },
-      { q: "Czy pomagacie przy zakładaniu firmy?", a: "Tak. Przeprowadzamy przez rejestrację działalności lub spółki i wybór formy opodatkowania." },
+      { q: "Czy pomagacie przy zakładaniu spółki?", a: "Tak. Spółkę z o.o. zakładamy za 1 zł netto przy podpisaniu umowy na prowadzenie jej księgowości." },
     ],
   },
   {
@@ -217,22 +226,22 @@ export const cities: City[] = [
     region: "lubuskie",
     mode: "online",
     metaTitle: "Biuro rachunkowe Bobowicko, Międzyrzecz – księgowość online",
-    metaDescription: "Usługi księgowe dla firm z Bobowicka i Międzyrzecza: KPiR, ryczałt, pełna księgowość spółek, kadry i płace. Obsługa online, stała cena od 200 zł netto.",
-    intro: "Prowadzimy księgowość firm z Bobowicka, Międzyrzecza i okolic w pełni online. Dokumenty przesyłasz przez internet, a po drugiej stronie masz jedną, dedykowaną księgową.",
+    metaDescription: `Usługi księgowe online dla firm z Bobowicka i Międzyrzecza: spółki z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, kadry i płace. Dedykowana księgowa.`,
+    intro: "Prowadzimy księgowość firm z Bobowicka, Międzyrzecza i okolic wyłącznie online. Dokumenty przesyłasz przez internet, a po drugiej stronie masz jedną, dedykowaną księgową.",
     local: [
       {
         title: "Usługi księgowe bez dojazdów",
         text: "Nie musisz wozić segregatorów do biura. Faktury fotografujesz telefonem albo wgrywasz jako pliki, umowę podpisujesz elektronicznie, a o podatkach informujemy mailowo przed terminem płatności.",
       },
       {
-        title: "Biuro księgowe dla małych firm i spółek",
-        text: "Pracujemy z jednoosobowymi działalnościami na KPiR i ryczałcie oraz ze spółkami z o.o., które potrzebują pełnej księgowości. Reprezentujemy klientów przed urzędem skarbowym i ZUS na podstawie pełnomocnictw składanych elektronicznie.",
+        title: "Biuro księgowe dla spółek i małych firm",
+        text: "Pracujemy ze spółkami z o.o., które potrzebują pełnej księgowości, oraz z jednoosobowymi działalnościami. Reprezentujemy klientów przed urzędem skarbowym i ZUS na podstawie pełnomocnictw składanych elektronicznie.",
       },
     ],
     nearby: ["Międzyrzecz", "Kęszyca", "Kursko", "Skwierzyna", "Pszczew", "Trzciel"],
     faq: [
-      { q: "Czy biuro ma oddział w Bobowicku?", a: "Nie. Biuro mieści się w Bezrzeczu pod Szczecinem, a firmy z Bobowicka i Międzyrzecza obsługujemy zdalnie. Kontakt odbywa się telefonicznie, mailowo i na wideorozmowach." },
-      { q: "Ile kosztuje księgowość online?", a: "Tyle samo co stacjonarna: jednoosobowa działalność od 200 zł netto, spółka z o.o. od 320 zł netto miesięcznie. Cena zależy od liczby dokumentów." },
+      { q: "Czy biuro ma oddział w Bobowicku?", a: "Nie. Wszystkich klientów, także z Bobowicka i Międzyrzecza, obsługujemy wyłącznie online. Kontakt odbywa się telefonicznie, mailowo i na wideorozmowach." },
+      { q: "Ile kosztuje księgowość online?", a: price },
       { q: "Czy przejmiecie księgi w trakcie roku?", a: "Tak. Odbieramy dokumentację od poprzedniego biura, weryfikujemy salda i kontynuujemy rozliczenia bez przerwy." },
     ],
   },

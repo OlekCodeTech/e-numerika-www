@@ -52,7 +52,7 @@ export default function ContactPage() {
                   <MapPin className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
-                  <span className="block text-sm text-muted">Biuro</span>
+                  <span className="block text-sm text-muted">Siedziba firmy (obsługa wyłącznie online)</span>
                   <span className="font-display text-xl font-semibold text-ink">
                     {site.street}, {site.postal} {site.city}
                   </span>

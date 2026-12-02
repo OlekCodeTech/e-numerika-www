@@ -15,8 +15,8 @@ const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-arc
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Biuro rachunkowe E-Numerika – księgowość online i w Szczecinie", template: "%s | E-Numerika" },
-  description: "Biuro rachunkowe E-Numerika: księgowość JDG i spółek z o.o., kadry i płace, sprawozdania. Online w całej Polsce i stacjonarnie pod Szczecinem. Od 200 zł netto.",
+  title: { default: "E-Numerika – biuro rachunkowe online, księgowość spółek", template: "%s | E-Numerika" },
+  description: "Biuro rachunkowe online E-Numerika: księgowość spółek z o.o. i JDG, kadry i płace, sprawozdania. Założenie spółki za 1 zł, program do faktur w cenie.",
   applicationName: site.name,
   formatDetection: { telephone: false },
   ...(process.env.NEXT_PUBLIC_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),

@@ -11,7 +11,7 @@ import { siteUrl } from "@/lib/utils";
 export const metadata = pageMeta({
   path: "/o-nas/",
   title: "O nas – biuro rachunkowe E-Numerika",
-  description: "E-Numerika to biuro rachunkowe z Bezrzecza pod Szczecinem. Prowadzimy księgowość JDG i spółek stacjonarnie oraz online. Poznaj nasze zasady współpracy.",
+  description: "E-Numerika to biuro rachunkowe z Bezrzecza pod Szczecinem. Prowadzimy księgowość spółek z o.o. i JDG w pełni online. Poznaj nasze zasady współpracy.",
 });
 
 const values = [
@@ -88,7 +88,7 @@ export default function AboutPage() {
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
             <SectionHead eyebrow="Dlaczego my" title="Co zyskujesz" />
-            <CheckList className="mt-8 text-lg" items={["Aktualną wiedzę o zmianach w przepisach podatkowych", "Obsługę stacjonarną i w pełni zdalną", "Jasne zasady rozliczeń bez ukrytych kosztów", "Wsparcie przy starcie firmy i przy zmianie biura", "Bezpieczne archiwum dokumentów online"]} />
+            <CheckList className="mt-8 text-lg" items={["Aktualną wiedzę o zmianach w przepisach podatkowych", "Obsługę w pełni online, bez dojazdów", "Jasne zasady rozliczeń bez ukrytych kosztów", "Wsparcie przy starcie firmy i przy zmianie biura", "Bezpieczne archiwum dokumentów online"]} />
           </div>
           <div className="card p-8">
             <h2 className="text-2xl">Dane firmy</h2>

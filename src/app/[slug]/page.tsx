@@ -11,7 +11,7 @@ import { CtaBand, PageHero, PostCard, ServiceCard, ServiceIcon } from "@/compone
 import { Breadcrumbs, Button, CheckList, Container, SectionHead } from "@/components/ui";
 import { cities, getCity, type City } from "@/data/cities";
 import { getIndustry, industries, type Industry } from "@/data/industries";
-import { packs } from "@/data/pricing";
+import { jdgFrom, packs, spolkaFrom } from "@/data/pricing";
 import { postsForService, servicesForPost } from "@/data/related";
 import { getService, services, type Service } from "@/data/services";
 import { site } from "@/data/site";
@@ -142,17 +142,17 @@ function ServiceView({ s }: { s: Service }) {
                 </Button>
               </div>
             </div>
-            {["ksiegowosc-jdg", "doradztwo-podatkowe", "wspieramy-i-doradzamy", "kompletna-obsluga-ksiegowa"].includes(s.slug) && (
-              <Link href="/kalkulator-formy-opodatkowania/" className="card mt-4 block p-6 transition-colors hover:border-navy/40">
-                <p className="font-semibold text-ink">Kalkulator formy opodatkowania</p>
-                <p className="mt-1 text-sm text-muted">Skala, podatek liniowy czy ryczałt? Sprawdź, ile zostaje na rękę.</p>
+            {["ksiegowosc-spolki-z-oo", "zakladanie-spolek-z-oo", "ksiegowosc-jdg", "doradztwo-podatkowe", "wspieramy-i-doradzamy", "kompletna-obsluga-ksiegowa"].includes(s.slug) && (
+              <Link href="/kalkulator-jdg-czy-spolka/" className="card mt-4 block p-6 transition-colors hover:border-navy/40">
+                <p className="font-semibold text-ink">JDG czy spółka z o.o.?</p>
+                <p className="mt-1 text-sm text-muted">Sprawdź, ile zostaje w spółce z CIT 9%, a ile w jednoosobowej działalności.</p>
               </Link>
             )}
             {s.group !== "wdrozenia" && (
               <Link href="/kalkulator-ksiegowosci/" className="card mt-4 block p-6 transition-colors hover:border-navy/40">
                 <p className="font-semibold text-ink">Kalkulator księgowości</p>
                 <p className="mt-1 text-sm text-muted">
-                  JDG od {packs.jdg[0].price} zł, spółki od {packs.spolka[0].price} zł netto. Policz cenę dla swojej liczby dokumentów.
+                  Spółki od {spolkaFrom} zł, JDG od {jdgFrom} zł netto. Policz cenę dla swojej liczby dokumentów.
                 </p>
               </Link>
             )}
@@ -247,14 +247,14 @@ function IndustryView({ i }: { i: Industry }) {
             <div>
               <h2 className="text-[1.9rem] sm:text-[2.2rem]">Ile kosztuje księgowość {i.forWhom}?</h2>
               <p className="mt-4 text-lg">
-                Cena zależy od formy prawnej i liczby dokumentów, a nie od branży. Jednoosobowa działalność płaci od {packs.jdg[0].price} zł netto miesięcznie, spółka z o.o. od {packs.spolka[0].price} zł netto. Obsługę pracowników rozliczamy osobną stawką za osobę.
+                Cena zależy od formy prawnej i liczby dokumentów, a nie od branży. Spółka z o.o. płaci od {spolkaFrom} zł netto miesięcznie, jednoosobowa działalność od {jdgFrom} zł netto. Obsługę pracowników rozliczamy osobną stawką za osobę.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/uslugi-ksiegowe-cennik/" variant="ghost">
                   Pełny cennik
                 </Button>
-                <Button href="/kalkulator-formy-opodatkowania/" variant="ghost">
-                  Kalkulator formy opodatkowania
+                <Button href="/kalkulator-jdg-czy-spolka/" variant="ghost">
+                  Kalkulator JDG czy spółka
                 </Button>
               </div>
             </div>
@@ -310,8 +310,7 @@ function IndustryView({ i }: { i: Industry }) {
 
 function CityView({ c }: { c: City }) {
   const main = ["ksiegowosc-jdg", "ksiegowosc-spolki-z-oo", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "zakladanie-spolek-z-oo", "biuro-rachunkowe-online"].map((s) => getService(s)!);
-  const modeText = { siedziba: "Siedziba biura", blisko: "Biuro w pobliżu i obsługa online", dojazd: "Obsługa online i spotkania na miejscu", online: "Obsługa online" }[c.mode];
-  const remote = c.mode === "dojazd" || c.mode === "online";
+  const modeText = "Obsługa wyłącznie online";
   const cityLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -323,9 +322,7 @@ function CityView({ c }: { c: City }) {
     areaServed: [{ "@type": "City", name: c.name }, ...c.nearby.map((n) => ({ "@type": "Place", name: n }))],
     offers: { "@type": "AggregateOffer", priceCurrency: "PLN", lowPrice: packs.jdg[0].price, offerCount: packs.jdg.length + packs.spolka.length, url: `${siteUrl}/uslugi-ksiegowe-cennik/` },
   };
-  const start = remote
-    ? ["Dzwonisz lub wysyłasz formularz. Pytamy o formę działalności, liczbę dokumentów i pracowników.", "Dostajesz cenę pakietu i umowę do podpisu elektronicznego.", "Składamy pełnomocnictwa do urzędu skarbowego i ZUS oraz odbieramy dokumenty od poprzedniego biura.", "Od najbliższego miesiąca przesyłasz faktury online, a my rozliczamy podatki."]
-    : ["Dzwonisz, piszesz albo umawiasz spotkanie w biurze w Bezrzeczu.", "Dostajesz cenę pakietu i umowę: do podpisu na miejscu lub elektronicznie.", "Składamy pełnomocnictwa do urzędu skarbowego i ZUS oraz odbieramy dokumenty od poprzedniego biura.", "Od najbliższego miesiąca przekazujesz faktury online lub osobiście, a my rozliczamy podatki."];
+  const start = ["Dzwonisz lub wysyłasz formularz. Pytamy o formę działalności, liczbę dokumentów i pracowników.", "Dostajesz cenę pakietu i umowę do podpisu elektronicznego.", "Składamy pełnomocnictwa do urzędu skarbowego i ZUS oraz odbieramy dokumenty od poprzedniego biura.", "Od najbliższego miesiąca przesyłasz faktury online, a my rozliczamy podatki."];
   return (
     <>
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: `Biuro rachunkowe ${c.name}`, path: `/${c.slug}/` }])} />
@@ -346,7 +343,7 @@ function CityView({ c }: { c: City }) {
             </Button>
           </div>
          </div>
-         <Photo name={remote ? "faktura-zdjecie-telefonem" : "ksiegowa-przy-biurku"} alt={`Księgowość dla firm ${c.from}`} priority />
+         <Photo name="faktura-zdjecie-telefonem" alt={`Księgowość dla firm ${c.from}`} priority />
         </div>
       </PageHero>
 
@@ -362,7 +359,7 @@ function CityView({ c }: { c: City }) {
             <div>
               <h2 className="text-[1.9rem] sm:text-[2.2rem]">Ile kosztuje księgowość {c.loc}?</h2>
               <p className="mt-4 text-lg">
-                Cennik jest taki sam dla wszystkich klientów i zależy od liczby dokumentów w miesiącu. Jednoosobowa działalność płaci od {packs.jdg[0].price} zł netto, a spółka z o.o. od {packs.spolka[0].price} zł netto. Obsługa pracownika na umowie o pracę kosztuje 60 zł netto miesięcznie.
+                Cennik jest taki sam dla wszystkich klientów i zależy od liczby dokumentów w miesiącu. Spółka z o.o. płaci od {spolkaFrom} zł netto, a jednoosobowa działalność od {jdgFrom} zł netto. Program do faktur jest w cenie. Obsługa pracownika na umowie o pracę kosztuje 60 zł netto miesięcznie.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/uslugi-ksiegowe-cennik/" variant="ghost">
@@ -397,15 +394,14 @@ function CityView({ c }: { c: City }) {
               </ul>
             </div>
             <div className="card p-7">
-              <p className="font-semibold text-ink">Adres biura</p>
+              <p className="font-semibold text-ink">Obsługa wyłącznie online</p>
+              <p className="mt-2 text-[0.97rem]">Nie przyjmujemy klientów stacjonarnie. Dokumenty przesyłasz przez internet, a z księgową kontaktujesz się telefonicznie, mailowo lub na wideo.</p>
+              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted">Siedziba firmy</p>
               <p className="mt-2">
                 {site.street}
                 <br />
                 {site.postal} {site.city}
               </p>
-              <a href={site.mapUrl} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-navy underline">
-                Pokaż na mapie
-              </a>
             </div>
           </aside>
         </Container>

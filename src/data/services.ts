@@ -19,52 +19,6 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "kompletna-obsluga-ksiegowa",
-    name: "Kompletna obsługa księgowa",
-    short: "Obsługa księgowa",
-    icon: "book",
-    group: "ksiegowosc",
-    teaser: "Księgi rachunkowe, KPiR i ryczałt. Rozliczamy VAT, CIT i PIT, wysyłamy deklaracje i pilnujemy terminów.",
-    metaTitle: "Kompleksowa obsługa księgowa firm – online i stacjonarnie",
-    metaDescription: "Kompleksowa obsługa księgowa: pełna księgowość, KPiR i ryczałt, VAT, CIT, PIT, JPK. Dedykowana księgowa, dokumenty online. Pakiety od 200 zł netto.",
-    h1: "Kompleksowa obsługa księgowa firm",
-    lead: "Prowadzimy księgowość spółek i jednoosobowych działalności: od pierwszej faktury po sprawozdanie roczne. Ty przesyłasz dokumenty, my księgujemy, rozliczamy podatki i przypominamy o terminach.",
-    highlights: ["Dedykowana księgowa lub księgowy", "Dokumenty przesyłasz online", "Stała cena w pakiecie"],
-    sections: [
-      {
-        title: "Co obejmuje obsługa księgowa",
-        text: "Zakres dopasowujemy do formy prawnej i sposobu opodatkowania. W każdym pakiecie dostajesz komplet czynności potrzebnych do poprawnego rozliczenia miesiąca.",
-        bullets: [
-          "Prowadzenie ksiąg rachunkowych, KPiR lub ewidencji ryczałtu",
-          "Ewidencje VAT i wysyłka JPK_V7",
-          "Zaliczki na PIT i CIT oraz deklaracje roczne",
-          "Ewidencja środków trwałych i amortyzacja",
-          "Rozrachunki z kontrahentami i uzgadnianie sald",
-          "Reprezentacja przed urzędem skarbowym i ZUS w ramach pełnomocnictwa",
-        ],
-      },
-      {
-        title: "Jak wygląda współpraca na co dzień",
-        text: "Dokumenty wgrywasz do systemu online albo przekazujesz w biurze. Po zaksięgowaniu miesiąca dostajesz informację o podatkach do zapłaty wraz z terminami. Pytania zadajesz bezpośrednio osobie, która prowadzi Twoje księgi, a nie anonimowej infolinii.",
-      },
-      {
-        title: "Dla kogo",
-        text: "Obsługujemy spółki z o.o., spółki osobowe i jednoosobowe działalności z różnych branż: usługi, handel, e-commerce, IT, budownictwo i transport. Jeśli zmieniasz biuro, przejmiemy księgi w trakcie roku i zadbamy o ciągłość rozliczeń.",
-      },
-      {
-        title: "Kompleksowa obsługa księgowa w jednej cenie",
-        text: "Kompleksowa obsługa oznacza, że nie dopłacasz osobno za deklaracje, JPK ani kontakt z urzędem. W miesięcznym abonamencie mieści się księgowanie dokumentów, rozliczenie podatków, przygotowanie przelewów i przypomnienia o terminach. Kadry i płace dołączasz wtedy, gdy zatrudnisz pierwszą osobę.",
-        bullets: ["Jedna faktura miesięcznie, bez dopłat za deklaracje", "Informacja o podatkach przed terminem płatności", "Reprezentacja przed urzędem skarbowym i ZUS na podstawie pełnomocnictwa", "Roczne zeznanie i zamknięcie roku w cenie pakietu"],
-      },
-    ],
-    faq: [
-      { q: "Ile kosztuje obsługa księgowa?", a: "Cena zależy od formy prawnej i liczby dokumentów w miesiącu. Pakiety dla JDG zaczynają się od 200 zł netto, a dla spółek od 320 zł netto. Dokładną kwotę policzysz w kalkulatorze na stronie." },
-      { q: "Czy mogę zmienić biuro rachunkowe w trakcie roku?", a: "Tak. Odbieramy dokumentację od poprzedniego biura, sprawdzamy salda otwarcia i kontynuujemy rozliczenia bez przerwy. Najwygodniej zrobić to z początkiem miesiąca." },
-      { q: "Co liczy się jako dokument księgowy?", a: "Faktura, rachunek, paragon, raport kasowy, rozliczenie podróży służbowej, amortyzacja środka trwałego i polecenie księgowania. Na wyciągu bankowym każde 20 pozycji liczymy jako jeden dokument." },
-      { q: "Czy obsługujecie firmy spoza Szczecina?", a: "Tak. Większość spraw załatwiamy online, dlatego prowadzimy księgowość firm z całej Polski, między innymi ze Szczecina, Wielunia i okolic." },
-    ],
-  },
-  {
     slug: "ksiegowosc-spolki-z-oo",
     name: "Księgowość dla spółki z o.o.",
     short: "Księgowość spółek",
@@ -72,11 +26,11 @@ export const services: Service[] = [
     group: "ksiegowosc",
     badge: "Najczęściej wybierane",
     teaser: "Pełna księgowość spółek kapitałowych: księgi rachunkowe, CIT, VAT, sprawozdanie finansowe i zgłoszenia do KRS.",
-    metaTitle: "Księgowość spółki z o.o. – pełna księgowość od 320 zł",
-    metaDescription: "Pełna księgowość dla spółki z o.o.: księgi rachunkowe, CIT, VAT, JPK, sprawozdanie finansowe i e-KRS. Obsługa online i w Szczecinie. Od 320 zł netto.",
+    metaTitle: "Księgowość spółki z o.o. online – pełna księgowość od 450 zł",
+    metaDescription: "Pełna księgowość dla spółki z o.o.: księgi rachunkowe, CIT, VAT, JPK, sprawozdanie finansowe i e-KRS. Obsługa online, założenie spółki za 1 zł. Od 450 zł netto.",
     h1: "Księgowość dla spółki z o.o.",
     lead: "Spółka z o.o. musi prowadzić pełne księgi rachunkowe od pierwszego dnia. Przejmujemy cały ten obowiązek: od planu kont i polityki rachunkowości po roczne sprawozdanie finansowe.",
-    highlights: ["Pełne księgi rachunkowe", "Sprawozdanie finansowe i e-KRS", "Wsparcie zarządu w decyzjach"],
+    highlights: ["Pełne księgi rachunkowe", "Sprawozdanie finansowe i e-KRS", "Założenie spółki za 1 zł"],
     sections: [
       {
         title: "Zakres obsługi spółki",
@@ -105,9 +59,56 @@ export const services: Service[] = [
       },
     ],
     faq: [
-      { q: "Ile kosztuje księgowość spółki z o.o.?", a: "Pakiety dla spółek zaczynają się od 320 zł netto miesięcznie (do 10 dokumentów). Przy 45 dokumentach to 700 zł netto. Dokładną kwotę dla swojej liczby dokumentów policzysz w kalkulatorze." },
+      { q: "Ile kosztuje księgowość spółki z o.o.?", a: "Pakiety dla spółek zaczynają się od 450 zł netto miesięcznie (do 15 dokumentów), a przy 45 dokumentach to 700 zł netto. Spółki, które zakładamy, mogą korzystać z pakietu Startowego za 320 zł netto (do 10 dokumentów). Program do faktur jest w cenie każdego pakietu." },
+      { q: "Ile kosztuje założenie spółki z o.o.?", a: "U nas 1 zł netto przy podpisaniu umowy na prowadzenie księgowości spółki. Opłaty urzędowe i podatek PCC od kapitału zakładowego płacisz osobno." },
       { q: "Czy spółka bez obrotów też musi prowadzić księgowość?", a: "Tak. Spółka z o.o. prowadzi księgi i składa sprawozdanie finansowe nawet wtedy, gdy nie wystawiła żadnej faktury. Dla takich spółek sprawdza się pakiet Startowy." },
       { q: "Czy rozliczacie estoński CIT?", a: "Tak. Sprawdzamy, czy spółka spełnia warunki, pomagamy w wejściu w ryczałt od dochodów spółek i prowadzimy rozliczenia zgodnie z jego zasadami." },
+    ],
+  },
+  {
+    slug: "kompletna-obsluga-ksiegowa",
+    name: "Kompletna obsługa księgowa",
+    short: "Obsługa księgowa",
+    icon: "book",
+    group: "ksiegowosc",
+    teaser: "Księgi rachunkowe, KPiR i ryczałt. Rozliczamy VAT, CIT i PIT, wysyłamy deklaracje i pilnujemy terminów.",
+    metaTitle: "Kompleksowa obsługa księgowa firm – biuro rachunkowe online",
+    metaDescription: "Kompleksowa obsługa księgowa: pełna księgowość, KPiR i ryczałt, VAT, CIT, PIT, JPK. Dedykowana księgowa, dokumenty online. Pakiety od 200 zł netto.",
+    h1: "Kompleksowa obsługa księgowa firm",
+    lead: "Prowadzimy księgowość spółek i jednoosobowych działalności: od pierwszej faktury po sprawozdanie roczne. Ty przesyłasz dokumenty, my księgujemy, rozliczamy podatki i przypominamy o terminach.",
+    highlights: ["Dedykowana księgowa lub księgowy", "Dokumenty przesyłasz online", "Stała cena w pakiecie"],
+    sections: [
+      {
+        title: "Co obejmuje obsługa księgowa",
+        text: "Zakres dopasowujemy do formy prawnej i sposobu opodatkowania. W każdym pakiecie dostajesz komplet czynności potrzebnych do poprawnego rozliczenia miesiąca.",
+        bullets: [
+          "Prowadzenie ksiąg rachunkowych, KPiR lub ewidencji ryczałtu",
+          "Ewidencje VAT i wysyłka JPK_V7",
+          "Zaliczki na PIT i CIT oraz deklaracje roczne",
+          "Ewidencja środków trwałych i amortyzacja",
+          "Rozrachunki z kontrahentami i uzgadnianie sald",
+          "Reprezentacja przed urzędem skarbowym i ZUS w ramach pełnomocnictwa",
+        ],
+      },
+      {
+        title: "Jak wygląda współpraca na co dzień",
+        text: "Dokumenty wgrywasz do systemu online albo fotografujesz telefonem. Po zaksięgowaniu miesiąca dostajesz informację o podatkach do zapłaty wraz z terminami. Pytania zadajesz bezpośrednio osobie, która prowadzi Twoje księgi, a nie anonimowej infolinii.",
+      },
+      {
+        title: "Dla kogo",
+        text: "Obsługujemy spółki z o.o., spółki osobowe i jednoosobowe działalności z różnych branż: usługi, handel, e-commerce, IT, budownictwo i transport. Jeśli zmieniasz biuro, przejmiemy księgi w trakcie roku i zadbamy o ciągłość rozliczeń.",
+      },
+      {
+        title: "Kompleksowa obsługa księgowa w jednej cenie",
+        text: "Kompleksowa obsługa oznacza, że nie dopłacasz osobno za deklaracje, JPK ani kontakt z urzędem. W miesięcznym abonamencie mieści się księgowanie dokumentów, rozliczenie podatków, przygotowanie przelewów i przypomnienia o terminach. Kadry i płace dołączasz wtedy, gdy zatrudnisz pierwszą osobę.",
+        bullets: ["Jedna faktura miesięcznie, bez dopłat za deklaracje", "Informacja o podatkach przed terminem płatności", "Reprezentacja przed urzędem skarbowym i ZUS na podstawie pełnomocnictwa", "Roczne zeznanie i zamknięcie roku w cenie pakietu"],
+      },
+    ],
+    faq: [
+      { q: "Ile kosztuje obsługa księgowa?", a: "Cena zależy od formy prawnej i liczby dokumentów w miesiącu. Pakiety dla spółek z o.o. zaczynają się od 450 zł netto, a dla JDG od 200 zł netto. Program do faktur jest w cenie. Dokładną kwotę policzysz w kalkulatorze na stronie." },
+      { q: "Czy mogę zmienić biuro rachunkowe w trakcie roku?", a: "Tak. Odbieramy dokumentację od poprzedniego biura, sprawdzamy salda otwarcia i kontynuujemy rozliczenia bez przerwy. Najwygodniej zrobić to z początkiem miesiąca." },
+      { q: "Co liczy się jako dokument księgowy?", a: "Faktura, rachunek, paragon, raport kasowy, rozliczenie podróży służbowej, amortyzacja środka trwałego i polecenie księgowania. Na wyciągu bankowym każde 20 pozycji liczymy jako jeden dokument." },
+      { q: "Czy obsługujecie firmy spoza Szczecina?", a: "Tak. Większość spraw załatwiamy online, dlatego prowadzimy księgowość firm z całej Polski, między innymi ze Szczecina, Wielunia i okolic." },
     ],
   },
   {
@@ -149,7 +150,7 @@ export const services: Service[] = [
       },
     ],
     faq: [
-      { q: "Ile kosztuje księgowość JDG?", a: "Od 200 zł netto miesięcznie za pakiet do 10 dokumentów. Pakiet do 15 dokumentów kosztuje 300 zł netto, a do 45 dokumentów 450 zł netto. Każdy dokument ponad limit to 10 zł." },
+      { q: "Ile kosztuje księgowość JDG?", a: "Od 200 zł netto miesięcznie za pakiet do 10 dokumentów. Pakiet do 15 dokumentów kosztuje 300 zł netto, a do 45 dokumentów 450 zł netto. Każdy dokument ponad limit to 13 zł netto. Program do faktur jest w cenie." },
       { q: "Czy pomagacie przy zakładaniu działalności?", a: "Tak. Przeprowadzamy przez rejestrację w CEIDG, zgłoszenie do VAT i ZUS oraz wybór formy opodatkowania." },
       { q: "Mam tylko kilka faktur miesięcznie. Czy to się opłaca?", a: "Pakiet Startowy jest przygotowany właśnie dla małej liczby dokumentów. W cenie masz księgową, która odpowiada na pytania i pilnuje terminów." },
     ],
@@ -162,7 +163,7 @@ export const services: Service[] = [
     group: "kadry",
     teaser: "Umowy, listy płac, ZUS, akta osobowe i PIT-11. Rozliczamy pracowników, zleceniobiorców i zarząd.",
     metaTitle: "Obsługa kadrowo-płacowa firm – kadry i płace online",
-    metaDescription: "Kadry i płace dla firm: umowy o pracę i zlecenia, listy płac, ZUS, akta osobowe, PIT-11. Od 35 zł netto za osobę. Obsługa online i stacjonarnie.",
+    metaDescription: "Kadry i płace dla firm: umowy o pracę i zlecenia, listy płac, ZUS, akta osobowe, PIT-11. Od 35 zł netto za osobę. Obsługa w pełni online.",
     h1: "Obsługa kadrowa i płacowa",
     lead: "Zatrudniasz pierwszą osobę albo cały zespół? Przygotowujemy umowy, naliczamy wynagrodzenia, rozliczamy ZUS i podatki, prowadzimy akta osobowe. Pracownicy dostają wypłatę na czas, a Ty masz porządek w dokumentach.",
     highlights: ["Rozliczenie od 35 zł netto za osobę", "Pracownicy, zleceniobiorcy i zarząd", "Akta osobowe i dokumentacja ZUS"],
@@ -292,7 +293,7 @@ export const services: Service[] = [
       },
     ],
     faq: [
-      { q: "Czy konsultacja odbywa się online?", a: "Tak, przez telefon lub wideorozmowę. W Szczecinie i okolicach możemy spotkać się także osobiście." },
+      { q: "Czy konsultacja odbywa się online?", a: "Tak, przez telefon lub wideorozmowę. Wszystkich klientów obsługujemy wyłącznie online." },
       { q: "Kiedy najlepiej zmienić formę opodatkowania?", a: "Co do zasady na początku roku podatkowego, dlatego analizę warto zrobić w ostatnim kwartale. Policzymy warianty na podstawie Twoich tegorocznych wyników." },
     ],
   },
@@ -340,11 +341,12 @@ export const services: Service[] = [
     icon: "rocket",
     group: "doradztwo",
     teaser: "Rejestracja spółki przez S24 lub u notariusza, zgłoszenia do urzędów i księgowość od pierwszego dnia.",
-    metaTitle: "Zakładanie spółki z o.o. – rejestracja i księgowość",
-    metaDescription: "Pomagamy założyć spółkę z o.o.: rejestracja w S24 lub u notariusza, NIP-8, VAT-R, CRBR, wybór opodatkowania i księgowość od pierwszego dnia. Sprawdź, jak to działa.",
+    metaTitle: "Zakładanie spółki z o.o. za 1 zł – rejestracja i księgowość",
+    badge: "Za 1 zł",
+    metaDescription: "Założymy Twoją spółkę z o.o. za 1 zł: rejestracja w S24, NIP-8, VAT-R, CRBR i wybór opodatkowania. Pakiet księgowy Startowy od 320 zł netto od pierwszego dnia.",
     h1: "Zakładanie spółki z o.o. krok po kroku",
     lead: "Przeprowadzamy przez rejestrację spółki i wszystkie zgłoszenia, o których łatwo zapomnieć po wpisie do KRS. Od pierwszego dnia masz też prowadzone księgi.",
-    highlights: ["Rejestracja przez S24 lub notarialnie", "Komplet zgłoszeń po wpisie", "Księgowość od pierwszego dnia"],
+    highlights: ["Założenie spółki za 1 zł netto", "Komplet zgłoszeń po wpisie do KRS", "Pakiet Startowy 320 zł tylko dla zakładanych spółek"],
     sections: [
       {
         title: "Jak przebiega rejestracja",
@@ -352,8 +354,9 @@ export const services: Service[] = [
         bullets: ["Ustalenie wspólników, kapitału, zarządu i przedmiotu działalności (PKD)", "Umowa spółki w systemie S24 albo w formie aktu notarialnego", "Wniosek o wpis do KRS i opłaty sądowe", "NIP-8, zgłoszenie do VAT (VAT-R) i deklaracja PCC-3", "Zgłoszenie beneficjentów rzeczywistych do CRBR", "Wybór formy opodatkowania i roku obrotowego"],
       },
       {
-        title: "Ile to kosztuje",
-        text: "Opłaty sądowe przy rejestracji w S24 są niższe niż przy tradycyjnej, a do tego dochodzi podatek PCC od kapitału zakładowego. Szczegółowe wyliczenie znajdziesz w naszym artykule o kosztach założenia spółki, a wycenę naszej pomocy przygotujemy po krótkiej rozmowie.",
+        title: "Założenie spółki za 1 zł",
+        text: "Naszą pomoc przy rejestracji spółki wyceniamy na 1 zł netto, jeśli podpisujesz z nami umowę na prowadzenie księgowości spółki. Osobno płacisz wyłącznie opłaty urzędowe przy wpisie do KRS i podatek PCC od kapitału zakładowego. Szczegółowe wyliczenie tych opłat znajdziesz w naszym artykule o kosztach założenia spółki.",
+        bullets: ["Nasze wynagrodzenie za założenie: 1 zł netto", "Pakiet Startowy za 320 zł netto miesięcznie, dostępny tylko dla spółek, które zakładamy", "Program do wystawiania faktur w cenie pakietu"],
       },
       {
         title: "Co dalej",

@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/oferta/", 0.9],
     ["/uslugi-ksiegowe-cennik/", 0.9],
     ["/kalkulator-ksiegowosci/", 0.9],
-    ["/kalkulator-formy-opodatkowania/", 0.9],
+    ["/kalkulator-jdg-czy-spolka/", 0.9],
     ["/porady-dla-przedsiebiorcow/", 0.8],
     ["/o-nas/", 0.6],
     ["/kontakt/", 0.7],

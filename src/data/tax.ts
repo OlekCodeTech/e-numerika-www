@@ -98,3 +98,54 @@ export function compareForms({ revenue, costs, zus, lumpRate }: { revenue: numbe
   };
   return [row("skala", "Skala podatkowa", sTax, sHealth), row("liniowy", "Podatek liniowy", lTax, lHealth), row("ryczalt", "Ryczałt", rTax, rHealth)];
 }
+
+/* ---------- JDG czy spółka z o.o. ---------- */
+
+export const COMPANY = {
+  /** CIT 9% dla małego podatnika (przychód do 2 mln euro) */
+  citSmall: 0.09,
+  citSmallLimit: 8_500_000,
+  cit: 0.19,
+  /** podatek od dywidendy */
+  dividend: 0.19,
+} as const;
+
+export type JdgVsCompany = {
+  jdg: FormResult;
+  company: {
+    profit: number;
+    cit: number;
+    citRate: number;
+    dividend: number;
+    dividendTax: number;
+    social: number;
+    health: number;
+    /** wypłacone wspólnikom po podatkach i ZUS */
+    ownerNet: number;
+    /** zysk po CIT zostawiony w spółce */
+    retained: number;
+    burden: number;
+    total: number;
+  };
+};
+
+/**
+ * Porównanie rocznych obciążeń: JDG (najkorzystniejsza z trzech form, pełny ZUS) i spółka z o.o.
+ * Spółka: CIT od zysku, 19% od wypłaconej dywidendy; jedyny wspólnik płaci pełny ZUS i minimalną składkę zdrowotną,
+ * przy co najmniej dwóch wspólnikach sam udział nie rodzi obowiązku ZUS.
+ */
+export function compareJdgCompany({ revenue, costs, lumpRate, partners, retain }: { revenue: number; costs: number; lumpRate: number; partners: 1 | 2; retain: number }): JdgVsCompany {
+  const jdg = compareForms({ revenue, costs, zus: "full", lumpRate }).reduce((a, b) => (b.net > a.net ? b : a));
+  const profit = pos(revenue - costs);
+  const citRate = revenue <= COMPANY.citSmallLimit ? COMPANY.citSmall : COMPANY.cit;
+  const cit = Math.round(profit * citRate);
+  const afterCit = profit - cit;
+  const dividend = afterCit * (1 - retain);
+  const dividendTax = Math.round(dividend * COMPANY.dividend);
+  const social = partners === 1 ? TAX.zus.full * 12 : 0;
+  const health = partners === 1 ? TAX.health.minMonthly * 12 : 0;
+  const retained = afterCit * retain;
+  const ownerNet = dividend - dividendTax - social - health;
+  const burden = cit + dividendTax + social + health;
+  return { jdg, company: { profit, cit, citRate, dividend, dividendTax, social, health, ownerNet, retained, burden, total: ownerNet + retained } };
+}

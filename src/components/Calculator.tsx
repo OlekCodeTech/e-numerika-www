@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Info, Minus, Plus } from "lucide-react";
-import { BANK_LINES_PER_DOC, VAT, bankDocs, estimate, hr, invoicingAddon, zl, type EntityKind } from "@/data/pricing";
+import { BANK_LINES_PER_DOC, VAT, bankDocs, estimate, hr, spolkaStart, zl, type EntityKind } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 
 /** Klucz, pod którym kalkulator zostawia wycenę dla formularza kontaktowego. */
@@ -33,13 +33,13 @@ function Stepper({ label, hint, value, onChange }: { label: string; hint: string
 
 export default function Calculator({ compact }: { compact?: boolean }) {
   const router = useRouter();
-  const [kind, setKind] = useState<EntityKind>("jdg");
+  const [kind, setKind] = useState<EntityKind>("spolka");
   const [invoices, setInvoices] = useState(12);
   const [bankLines, setBankLines] = useState(0);
   const [staff, setStaff] = useState<Record<string, number>>({});
-  const [invoicing, setInvoicing] = useState(false);
+  const [founded, setFounded] = useState(false);
 
-  const e = useMemo(() => estimate({ kind, invoices, bankLines, hr: staff, invoicing }), [kind, invoices, bankLines, staff, invoicing]);
+  const e = useMemo(() => estimate({ kind, invoices, bankLines, hr: staff, founded: kind === "spolka" && founded }), [kind, invoices, bankLines, staff, founded]);
   const gross = e.total * (1 + VAT);
 
   const sendQuote = () => {
@@ -50,7 +50,7 @@ export default function Calculator({ compact }: { compact?: boolean }) {
       `– forma: ${kind === "jdg" ? "jednoosobowa działalność" : "spółka z o.o."}`,
       `– dokumenty miesięcznie: ${e.docs}${bankLines ? ` (w tym wyciąg bankowy: ${bankLines} pozycji)` : ""}`,
       ...hr.filter((h) => staff[h.id]).map((h) => `– ${h.name}: ${staff[h.id]} os.`),
-      ...(invoicing ? ["– program do faktur: tak"] : []),
+      ...(kind === "spolka" && founded ? ["– spółka zakładana z E-Numerika: tak"] : []),
       `– pakiet: ${e.pack.name}`,
       `– szacunek: ${e.individual ? "od " : ""}${zl(e.total)} netto / mies.`,
     ];
@@ -68,8 +68,8 @@ export default function Calculator({ compact }: { compact?: boolean }) {
           <div className="mt-3 grid grid-cols-2 gap-2 rounded-full bg-paper p-1.5">
             {(
               [
-                ["jdg", "Jednoosobowa (JDG)"],
                 ["spolka", "Spółka z o.o."],
+                ["jdg", "Jednoosobowa (JDG)"],
               ] as const
             ).map(([id, label]) => (
               <button key={id} type="button" onClick={() => setKind(id)} aria-pressed={kind === id} className={cn("rounded-full px-4 py-3 text-[0.95rem] font-semibold transition-colors", kind === id ? "bg-navy text-white" : "text-ink hover:bg-white")}>
@@ -77,6 +77,15 @@ export default function Calculator({ compact }: { compact?: boolean }) {
               </button>
             ))}
           </div>
+          {kind === "spolka" && (
+            <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-line px-4 py-3">
+              <input type="checkbox" checked={founded} onChange={(ev) => setFounded(ev.target.checked)} className="mt-1 h-5 w-5 accent-navy" />
+              <span>
+                <span className="font-medium text-ink">Spółkę zakładamy z E-Numerika</span>
+                <span className="block text-sm text-muted">Założenie za 1 zł i dostęp do pakietu Startowego ({spolkaStart} zł netto)</span>
+              </span>
+            </label>
+          )}
         </fieldset>
 
         <div className="mt-8">
@@ -114,13 +123,10 @@ export default function Calculator({ compact }: { compact?: boolean }) {
               </div>
             </fieldset>
 
-            <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-line px-4 py-3.5">
-              <input type="checkbox" checked={invoicing} onChange={(ev) => setInvoicing(ev.target.checked)} className="mt-1 h-5 w-5 accent-navy" />
-              <span>
-                <span className="font-medium text-ink">Program do wystawiania faktur</span>
-                <span className="block text-sm text-muted">+{invoicingAddon} zł netto miesięcznie</span>
-              </span>
-            </label>
+            <p className="mt-6 rounded-2xl border border-line bg-paper px-4 py-3.5">
+              <span className="font-medium text-ink">Program do wystawiania faktur</span>
+              <span className="block text-sm text-muted">W cenie każdego pakietu, bez dopłaty.</span>
+            </p>
           </>
         )}
       </div>
@@ -154,12 +160,10 @@ export default function Calculator({ compact }: { compact?: boolean }) {
                   <dd className="font-semibold">{zl(e.hrCost)}</dd>
                 </div>
               )}
-              {e.addons > 0 && (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-white/75">Program do faktur</dt>
-                  <dd className="font-semibold">{zl(e.addons)}</dd>
-                </div>
-              )}
+              <div className="flex justify-between gap-4">
+                <dt className="text-white/75">Program do faktur</dt>
+                <dd className="font-semibold">w cenie</dd>
+              </div>
             </dl>
           </div>
 

@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/utils";
 export const metadata = pageMeta({
   path: "/kalkulator-ksiegowosci/",
   title: "Kalkulator księgowości – ile kosztuje biuro rachunkowe",
-  description: "Policz, ile kosztuje księgowość Twojej firmy. Kalkulator dla JDG i spółek z o.o.: dokumenty, kadry i płace, program do faktur. Wynik od razu, bez podawania danych.",
+  description: "Policz, ile kosztuje księgowość Twojej firmy. Kalkulator dla spółek z o.o. i JDG: dokumenty, kadry i płace. Program do faktur w cenie. Wynik od razu, bez podawania danych.",
 });
 
 const faq = [
@@ -38,9 +38,9 @@ export default function CalculatorPage() {
         <Container>
           <Calculator />
           <p className="mt-6 text-center">
-            Zastanawiasz się nad formą opodatkowania?{" "}
-            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/kalkulator-formy-opodatkowania/`} className="font-semibold text-navy underline decoration-sky-2 decoration-2 underline-offset-4 hover:text-teal">
-              Porównaj skalę, podatek liniowy i ryczałt
+            Zastanawiasz się nad spółką?{" "}
+            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/kalkulator-jdg-czy-spolka/`} className="font-semibold text-navy underline decoration-sky-2 decoration-2 underline-offset-4 hover:text-teal">
+              Porównaj JDG i spółkę z o.o.
             </a>
             .
           </p>

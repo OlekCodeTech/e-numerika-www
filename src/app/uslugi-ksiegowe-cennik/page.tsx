@@ -6,18 +6,20 @@ import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 import Pricing from "@/components/Pricing";
 import { CtaBand, PageHero } from "@/components/blocks";
 import { Breadcrumbs, Button, Container, SectionHead } from "@/components/ui";
-import { BANK_LINES_PER_DOC, hr, invoicingAddon, packs } from "@/data/pricing";
+import { BANK_LINES_PER_DOC, hr, jdgFrom, packs, spolkaFrom, spolkaStart } from "@/data/pricing";
 import { pageMeta } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 
 export const metadata = pageMeta({
   path: "/uslugi-ksiegowe-cennik/",
-  title: "Cennik usług księgowych – księgowość online od 200 zł",
-  description: "Jawny cennik biura rachunkowego: księgowość JDG od 200 zł, spółki z o.o. od 320 zł netto, kadry i płace od 35 zł za osobę. Sprawdź, co zawiera każdy pakiet.",
+  title: "Cennik usług księgowych – księgowość spółek i JDG online",
+  description: `Jawny cennik biura rachunkowego: księgowość spółek z o.o. od ${spolkaFrom} zł, JDG od ${jdgFrom} zł netto, założenie spółki za 1 zł. Program do faktur w cenie każdego pakietu.`,
 });
 
 const faq = [
-  { q: "Co zawiera cena księgowości?", a: "Prowadzenie ksiąg, księgowanie kosztów i przychodów, wyliczenie oraz wysyłkę deklaracji VAT, CIT, PIT i PCC, kontakt z dedykowaną księgową oraz dostęp do archiwum dokumentów online." },
+  { q: "Co zawiera cena księgowości?", a: "Prowadzenie ksiąg, księgowanie kosztów i przychodów, wyliczenie oraz wysyłkę deklaracji VAT, CIT, PIT i PCC, kontakt z dedykowaną księgową, dostęp do archiwum dokumentów online oraz program do wystawiania faktur." },
+  { q: "Dla kogo jest pakiet Startowy dla spółek?", a: `Pakiet Startowy za ${spolkaStart} zł netto jest dostępny wyłącznie dla spółek, które zakładamy. Pozostałe spółki zaczynają od pakietu Standard za ${spolkaFrom} zł netto.` },
+  { q: "Ile kosztuje założenie spółki z o.o.?", a: "Założenie spółki kosztuje u nas 1 zł netto przy podpisaniu umowy na prowadzenie księgowości. Opłaty sądowe i podatek PCC płacisz osobno, bezpośrednio do urzędów." },
   { q: "Co liczymy jako dokument?", a: `Fakturę, rachunek, paragon, raport kasowy, rozliczenie podróży służbowej, amortyzację środka trwałego i polecenie księgowania. Na wyciągu bankowym każde ${BANK_LINES_PER_DOC} pozycji to jeden dokument.` },
   { q: "Co się dzieje, gdy przekroczę limit dokumentów?", a: "Za każdy dokument ponad limit doliczamy stałą kwotę podaną przy pakiecie. Jeśli przekroczenia powtarzają się, proponujemy przejście na wyższy pakiet, gdy jest tańszy." },
   { q: "Czy ceny są cenami netto?", a: "Tak, wszystkie ceny w cenniku są kwotami netto. Doliczamy do nich 23% VAT." },
@@ -26,7 +28,7 @@ const faq = [
 ];
 
 export default function PricingPage() {
-  const offers = (["jdg", "spolka"] as const).flatMap((k) => packs[k].map((p) => ({ "@type": "Offer", name: `Księgowość ${k === "jdg" ? "JDG" : "spółki z o.o."} – pakiet ${p.name}`, price: p.price, priceCurrency: "PLN", description: p.limit ? `do ${p.limit} dokumentów miesięcznie` : "powyżej 90 dokumentów miesięcznie" })));
+  const offers = (["spolka", "jdg"] as const).flatMap((k) => packs[k].map((p) => ({ "@type": "Offer", name: `Księgowość ${k === "jdg" ? "JDG" : "spółki z o.o."} – pakiet ${p.name}`, price: p.price, priceCurrency: "PLN", description: p.limit ? `do ${p.limit} dokumentów miesięcznie` : "powyżej 90 dokumentów miesięcznie" })));
   return (
     <>
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: "Cennik", path: "/uslugi-ksiegowe-cennik/" }])} />
@@ -34,7 +36,7 @@ export default function PricingPage() {
       <PageHero>
         <Breadcrumbs items={[{ name: "Cennik" }]} />
         <div className="mt-8">
-          <SectionHead as="h1" eyebrow="Cennik" title="Cennik usług księgowych" lead="Pięć pakietów dla jednoosobowych działalności i pięć dla spółek. Płacisz za liczbę dokumentów, a nie za każdą rozmowę z księgową." />
+          <SectionHead as="h1" eyebrow="Cennik" title="Cennik usług księgowych" lead="Pakiety dla spółek z o.o. i jednoosobowych działalności oraz założenie spółki za 1 zł. Płacisz za liczbę dokumentów, a program do faktur masz w cenie." />
           <div className="mt-8">
             <Button href="/kalkulator-ksiegowosci/">Policz cenę w kalkulatorze</Button>
           </div>
@@ -44,9 +46,12 @@ export default function PricingPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <Pricing />
-          <p className="mt-8 text-center text-sm text-muted">Ceny netto za miesiąc. Program do wystawiania faktur: {invoicingAddon} zł netto miesięcznie.</p>
+          <p className="mt-8 text-center text-sm text-muted">
+            Ceny netto za miesiąc. Program do wystawiania faktur jest w cenie każdego pakietu. Pakiet Startowy dla spółek ({spolkaStart} zł) obowiązuje wyłącznie spółki, które zakładamy.
+          </p>
         </Container>
       </section>
+
 
       <section className="border-y border-line bg-paper-2/60 py-16 sm:py-20">
         <Container>
@@ -85,7 +90,7 @@ export default function PricingPage() {
           <div className="card p-8">
             <h2 className="text-2xl">Co zawiera każdy pakiet?</h2>
             <p className="mt-4">
-              Prowadzenie ksiąg, księgowanie kosztów i przychodów, wyliczenie i wysyłkę deklaracji podatkowych (VAT, CIT, PIT, PCC), opiekę dedykowanej księgowej oraz dostęp do archiwum dokumentów online. Sprawdź też <Link href="/oferta/" className="font-semibold text-navy underline">pełną ofertę</Link>.
+              Prowadzenie ksiąg, księgowanie kosztów i przychodów, wyliczenie i wysyłkę deklaracji podatkowych (VAT, CIT, PIT, PCC), opiekę dedykowanej księgowej, dostęp do archiwum dokumentów online oraz program do wystawiania faktur. Sprawdź też <Link href="/oferta/" className="font-semibold text-navy underline">pełną ofertę</Link>.
             </p>
           </div>
         </Container>

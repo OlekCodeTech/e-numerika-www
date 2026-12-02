@@ -17,7 +17,7 @@ export default function Footer() {
             <Link href="/" aria-label="E-Numerika – strona główna">
               <Logo dark />
             </Link>
-            <p className="mt-6 max-w-xs text-white/75">Biuro rachunkowe dla jednoosobowych działalności i spółek. Stacjonarnie pod Szczecinem i online w całej Polsce.</p>
+            <p className="mt-6 max-w-xs text-white/75">Biuro rachunkowe online dla spółek z o.o. i jednoosobowych działalności. Obsługujemy klientów w całej Polsce.</p>
             <ul className="mt-6 space-y-3 text-white/85">
               <li>
                 <a href={site.phoneHref} className="inline-flex items-center gap-3 hover:text-sky">
@@ -84,7 +84,7 @@ export default function Footer() {
                 ["/oferta/", "Oferta"],
                 ["/uslugi-ksiegowe-cennik/", "Cennik"],
                 ["/kalkulator-ksiegowosci/", "Kalkulator wyceny"],
-                ["/kalkulator-formy-opodatkowania/", "Kalkulator formy opodatkowania"],
+                ["/kalkulator-jdg-czy-spolka/", "Kalkulator JDG czy spółka"],
                 ["/porady-dla-przedsiebiorcow/", "Blog"],
                 ["/o-nas/", "O nas"],
                 ["/kontakt/", "Kontakt"],

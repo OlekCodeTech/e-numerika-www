@@ -8,21 +8,21 @@ import HeroArt, { Photo } from "@/components/HeroArt";
 import { CtaBand, PostCard, ServiceCard } from "@/components/blocks";
 import { Button, CheckList, Container, SectionHead } from "@/components/ui";
 import { cities } from "@/data/cities";
-import { packs } from "@/data/pricing";
+import { jdgFrom, packs, spolkaFrom } from "@/data/pricing";
 import { services } from "@/data/services";
 import { getAllPosts } from "@/lib/posts";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   path: "/",
-  title: "Biuro rachunkowe E-Numerika – księgowość online i w Szczecinie",
-  description: "Biuro rachunkowe E-Numerika: księgowość JDG i spółek z o.o., kadry i płace, sprawozdania. Online w całej Polsce i stacjonarnie pod Szczecinem. Od 200 zł netto.",
+  title: "E-Numerika – biuro rachunkowe online, księgowość spółek",
+  description: "Biuro rachunkowe online E-Numerika: księgowość spółek z o.o. i JDG, kadry i płace, sprawozdania. Założenie spółki za 1 zł, program do faktur w cenie.",
 });
 
 const faq = [
   { q: "Jak rozpocząć współpracę?", a: "Zadzwoń lub wyślij formularz. Zapytamy o formę działalności, liczbę dokumentów i pracowników, a następnie przedstawimy cenę. Po podpisaniu umowy i pełnomocnictw przejmujemy rozliczenia od najbliższego miesiąca." },
-  { q: "Czy świadczycie usługi całkowicie online?", a: "Tak. Księgowość i kadry możemy prowadzić w pełni zdalnie: dokumenty przesyłasz przez internet, a umowę podpisujesz elektronicznie. Klientów ze Szczecina i okolic zapraszamy też do biura w Bezrzeczu." },
-  { q: "Ile kosztuje księgowość?", a: `Pakiety dla jednoosobowych działalności zaczynają się od ${packs.jdg[0].price} zł netto, a dla spółek od ${packs.spolka[0].price} zł netto miesięcznie. Cena zależy od liczby dokumentów. Kalkulator na stronie pokaże kwotę dla Twojej firmy.` },
+  { q: "Czy świadczycie usługi całkowicie online?", a: "Tak. Księgowość i kadry możemy prowadzić w pełni zdalnie: dokumenty przesyłasz przez internet, a umowę podpisujesz elektronicznie. Obsługujemy klientów wyłącznie online, w całej Polsce." },
+  { q: "Ile kosztuje księgowość?", a: `Pakiety dla spółek z o.o. zaczynają się od ${spolkaFrom} zł netto, a dla jednoosobowych działalności od ${jdgFrom} zł netto miesięcznie. Spółkę zakładamy za 1 zł. Cena zależy od liczby dokumentów. Kalkulator na stronie pokaże kwotę dla Twojej firmy.` },
   { q: "Czy muszę instalować oprogramowanie?", a: "Nie. Udostępniamy narzędzia online, w tym archiwum dokumentów i program do wystawiania faktur." },
   { q: "Czy zajmujecie się kadrami i płacami?", a: "Tak. Przygotowujemy umowy, listy płac, deklaracje ZUS, akta osobowe i roczne PIT-11. Rozliczenie jednej osoby kosztuje od 35 do 60 zł netto." },
   { q: "Czy przejmiecie księgi od innego biura?", a: "Tak, również w trakcie roku. Odbieramy dokumentację, weryfikujemy salda i kontynuujemy rozliczenia bez przerwy." },
@@ -31,13 +31,13 @@ const faq = [
 const steps = [
   { icon: MessagesSquare, title: "Rozmowa i wycena", text: "Poznajemy firmę: formę prawną, liczbę dokumentów, pracowników. Od razu podajemy cenę pakietu." },
   { icon: UserRoundCheck, title: "Umowa i pełnomocnictwa", text: "Podpisujesz dokumenty elektronicznie. Zgłaszamy pełnomocnictwa do urzędu skarbowego i ZUS." },
-  { icon: CloudUpload, title: "Przesyłasz dokumenty", text: "Faktury i wyciągi wgrywasz online lub przekazujesz w biurze, w dowolnym momencie miesiąca." },
+  { icon: CloudUpload, title: "Przesyłasz dokumenty", text: "Faktury i wyciągi wgrywasz online albo fotografujesz telefonem, w dowolnym momencie miesiąca." },
   { icon: ShieldCheck, title: "My rozliczamy miesiąc", text: "Księgujemy, wysyłamy deklaracje i informujemy, ile oraz do kiedy zapłacić." },
 ];
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
-  const featured = ["ksiegowosc-jdg", "ksiegowosc-spolki-z-oo", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "ksef-wdrozenie", "schematy-dekretacji-rewizor-nexo"].map((s) => services.find((x) => x.slug === s)!);
+  const featured = ["ksiegowosc-spolki-z-oo", "zakladanie-spolek-z-oo", "ksiegowosc-jdg", "obsluga-kadrowa-i-placowa", "sprawozdania-i-bilans", "ksef-wdrozenie"].map((s) => services.find((x) => x.slug === s)!);
 
   return (
     <>
@@ -51,14 +51,14 @@ export default function Home() {
             <h1 className="rise [--d:0.08s] mt-5 text-pretty text-[2.4rem] leading-[1.08] sm:text-[3.3rem] lg:text-[3.7rem]">
               Księgowość, w której <span className="hero-mark text-teal">liczby się zgadzają</span>, a Ty masz spokój.
             </h1>
-            <p className="rise [--d:0.18s] mt-6 max-w-xl text-lg sm:text-xl">Prowadzimy księgi jednoosobowych działalności i spółek z o.o., kadry i płace oraz sprawozdania. Masz jedną, dedykowaną księgową i stałą cenę znaną z góry.</p>
+            <p className="rise [--d:0.18s] mt-6 max-w-xl text-lg sm:text-xl">Prowadzimy księgowość spółek z o.o. i jednoosobowych działalności, kadry i płace oraz sprawozdania. W pełni online. Masz jedną, dedykowaną księgową i stałą cenę znaną z góry.</p>
             <div className="rise [--d:0.28s] mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/kalkulator-ksiegowosci/">Policz koszt księgowości</Button>
               <Button href="/oferta/" variant="ghost">
                 Zobacz ofertę
               </Button>
             </div>
-            <CheckList className="rise mt-9 grid gap-x-8 gap-y-2.5 text-[0.98rem] sm:grid-cols-2" items={[`JDG od ${packs.jdg[0].price} zł netto`, `Spółki od ${packs.spolka[0].price} zł netto`, "Dokumenty online 24/7", "Przejmujemy księgi w trakcie roku"]} />
+            <CheckList className="rise mt-9 grid gap-x-8 gap-y-2.5 text-[0.98rem] sm:grid-cols-2" items={[`Spółki z o.o. od ${spolkaFrom} zł netto`, "Założenie spółki za 1 zł", `JDG od ${jdgFrom} zł netto`, "Program do faktur w cenie"]} />
           </div>
           <HeroArt />
         </Container>
@@ -95,12 +95,12 @@ export default function Home() {
             </Link>
           </p>
           <div className="mt-14 grid gap-5 lg:grid-cols-2">
-            <Link href="/kalkulator-formy-opodatkowania/" className="card group flex flex-col p-7 transition-colors hover:border-navy/40 sm:p-9">
-              <p className="eyebrow">Kalkulator podatkowy</p>
-              <h3 className="mt-4 text-2xl sm:text-[1.7rem]">Skala, podatek liniowy czy ryczałt?</h3>
-              <p className="mt-3">Wpisz przychód i koszty, a zobaczysz, ile zostaje na rękę w każdej formie opodatkowania. Z podatkiem, składką zdrowotną i ZUS.</p>
+            <Link href="/kalkulator-jdg-czy-spolka/" className="card group flex flex-col p-7 transition-colors hover:border-navy/40 sm:p-9">
+              <p className="eyebrow">Kalkulator</p>
+              <h3 className="mt-4 text-2xl sm:text-[1.7rem]">JDG czy spółka z o.o.?</h3>
+              <p className="mt-3">Wpisz przychód i koszty, a zobaczysz, ile zostaje w spółce z CIT 9%, a ile w jednoosobowej działalności. Z podatkami, ZUS i składką zdrowotną.</p>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold text-navy group-hover:text-teal">
-                Porównaj formy opodatkowania <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                Porównaj JDG i spółkę <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
             </Link>
             <Link href="/zmiana-biura-rachunkowego/" className="on-dark group flex flex-col rounded-[1.75rem] bg-navy p-7 text-white transition-colors hover:bg-navy-2 sm:p-9">
@@ -156,8 +156,8 @@ export default function Home() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div>
-              <SectionHead eyebrow="Gdzie działamy" title="Stacjonarnie pod Szczecinem, online w całej Polsce" lead="Biuro prowadzimy w Bezrzeczu. Firmy z Wielunia i okolic obsługujemy zdalnie, a na miejscu spotykamy się po umówieniu." />
-              <Photo className="mt-8" name="kadry-omowienie-dokumentow" alt="Spotkanie księgowej z klientem nad dokumentami firmy" />
+              <SectionHead eyebrow="Gdzie działamy" title="Księgowość online w całej Polsce" lead="Wszystkich klientów obsługujemy wyłącznie online: dokumenty przez internet, umowa podpisywana elektronicznie, kontakt telefoniczny i na wideo. Bez dojazdów, niezależnie od miasta." />
+              <Photo className="mt-8" name="kadry-omowienie-dokumentow" alt="Księgowa omawia z klientem dokumenty firmy" />
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {cities.map((c) => (
@@ -168,7 +168,7 @@ export default function Home() {
                     </span>
                     <span>
                       <span className="block font-semibold text-ink">Biuro rachunkowe {c.name}</span>
-                      <span className="text-sm text-muted">{c.mode === "siedziba" ? "siedziba biura" : c.mode === "blisko" ? "biuro w pobliżu i online" : "online i spotkania na miejscu"}</span>
+                      <span className="text-sm text-muted">obsługa wyłącznie online</span>
                     </span>
                   </Link>
                 </li>
