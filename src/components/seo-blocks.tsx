@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Container, SectionHead } from "@/components/ui";
@@ -74,28 +75,53 @@ export function PostLinks({ slugs, limit = 3 }: { slugs?: string[]; limit?: numb
   );
 }
 
-/** Kafle branż – „księgowość dla …”. */
+const colsLg: Record<number, string> = { 1: "", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+
+/** Branże: duże karty ze zdjęciem dla specjalizacji (budownictwo, deweloperzy), pod nimi pozostałe branże w jednym rzędzie. */
 export function IndustryLinks({ exclude, title = "Specjalizacja: budownictwo i deweloperzy", lead = "Najlepiej znamy firmy budowlane i deweloperów, ale prowadzimy też księgowość w innych branżach. Każda ma swoje stawki VAT, obowiązki i typowe pułapki.", className = "" }: { exclude?: string; title?: string; lead?: string; className?: string }) {
+  const list = industries.filter((i) => i.slug !== exclude);
+  const focus = list.filter((i) => i.focus);
+  const rest = list.filter((i) => !i.focus);
   return (
     <section className={`border-t border-line py-16 sm:py-20 ${className}`}>
       <Container>
         <SectionHead eyebrow="Branże" title={title} lead={lead} />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {industries
-            .filter((i) => i.slug !== exclude)
-            .map((i) => (
+        {focus.length > 0 && (
+          <ul className={`mt-10 grid gap-5 ${focus.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {focus.map((i) => (
               <li key={i.slug}>
-                <Link href={`/${i.slug}/`} className={`group flex h-full items-center justify-between gap-4 rounded-[1.75rem] border p-6 transition-colors ${i.focus ? "on-dark border-navy bg-navy text-white hover:bg-navy-2" : "border-line bg-card hover:border-navy/40"}`}>
-                  <span>
-                    {i.focus && <span className="mb-2 inline-block rounded-full bg-sky px-2.5 py-0.5 text-xs font-bold text-navy">Specjalizacja</span>}
-                    <span className={`block font-display text-xl font-bold ${i.focus ? "text-white" : "text-ink group-hover:text-teal"}`}>{i.name}</span>
-                    <span className={`mt-1 block text-[0.95rem] ${i.focus ? "text-white/70" : "text-muted"}`}>Księgowość {i.forWhom}</span>
+                <Link href={`/${i.slug}/`} className="on-dark group relative flex h-72 flex-col justify-end overflow-hidden rounded-[1.75rem] bg-navy p-7 text-white sm:h-80 sm:p-8">
+                  <Image src={`/images/photos/${i.photo}.webp`} alt="" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-navy/10" />
+                  <span className="relative">
+                    <span className="inline-block rounded-full bg-sky px-3 py-1 text-xs font-bold text-navy">Specjalizacja</span>
+                    <span className="mt-3 block font-display text-[1.7rem] font-bold leading-tight text-white sm:text-[2rem]">{i.name}</span>
+                    <span className="mt-1 block max-w-md text-white/80">{i.highlights.slice(0, 2).join(" · ")}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-sky">
+                      Księgowość {i.forWhom}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </span>
                   </span>
-                  <ArrowRight className={`h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 ${i.focus ? "text-sky" : "text-teal"}`} aria-hidden />
                 </Link>
               </li>
             ))}
-        </ul>
+          </ul>
+        )}
+        {rest.length > 0 && (
+          <>
+            <p className="mt-12 text-sm font-semibold uppercase tracking-[0.14em] text-muted">Obsługujemy też</p>
+            <ul className={`mt-4 grid gap-3 sm:grid-cols-2 ${colsLg[rest.length] ?? "lg:grid-cols-3"}`}>
+              {rest.map((i) => (
+                <li key={i.slug}>
+                  <Link href={`/${i.slug}/`} className="card group flex h-full items-center justify-between gap-3 px-5 py-4 transition-colors hover:border-navy/40">
+                    <span className="font-display text-[1.05rem] font-bold leading-snug text-ink group-hover:text-teal">{i.name}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-teal transition-transform group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </Container>
     </section>
   );
