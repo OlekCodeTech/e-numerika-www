@@ -1,4 +1,5 @@
 import { cities } from "@/data/cities";
+import { industries } from "@/data/industries";
 import { hr, packs } from "@/data/pricing";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -25,6 +26,9 @@ export function GET() {
     "",
     "## Usługi",
     ...services.map((s) => `- [${s.name}](${u(`/${s.slug}/`)}): ${s.teaser}`),
+    "",
+    "## Branże",
+    ...industries.map((i) => `- [Księgowość ${i.forWhom}](${u(`/${i.slug}/`)}): ${i.lead}`),
     "",
     "## Lokalizacje",
     ...cities.map((c) => `- [Biuro rachunkowe ${c.name}](${u(`/${c.slug}/`)}): ${c.intro}`),

@@ -6,10 +6,11 @@ import { ArrowLeft, CalendarDays, Clock, MapPin, RefreshCw } from "lucide-react"
 import Faq from "@/components/Faq";
 import { Photo } from "@/components/HeroArt";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
-import { AreaLinks, PostLinks, ServiceLinks } from "@/components/seo-blocks";
+import { AreaLinks, IndustryLinks, PostLinks, ServiceLinks } from "@/components/seo-blocks";
 import { CtaBand, PageHero, PostCard, ServiceCard, ServiceIcon } from "@/components/blocks";
 import { Breadcrumbs, Button, CheckList, Container, SectionHead } from "@/components/ui";
 import { cities, getCity, type City } from "@/data/cities";
+import { getIndustry, industries, type Industry } from "@/data/industries";
 import { packs } from "@/data/pricing";
 import { postsForService, servicesForPost } from "@/data/related";
 import { getService, services, type Service } from "@/data/services";
@@ -24,7 +25,7 @@ export const dynamicParams = false;
 
 /** Jeden segment obsługuje usługi, strony lokalne i wpisy bloga (adresy wpisów jak w starym WordPressie). */
 export function generateStaticParams(): Params[] {
-  return [...services.map((s) => ({ slug: s.slug })), ...cities.map((c) => ({ slug: c.slug })), ...getAllPosts().map((p) => ({ slug: p.slug }))];
+  return [...services.map((s) => ({ slug: s.slug })), ...cities.map((c) => ({ slug: c.slug })), ...industries.map((i) => ({ slug: i.slug })), ...getAllPosts().map((p) => ({ slug: p.slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (service) return pageMeta({ path: `/${slug}/`, title: service.metaTitle, description: service.metaDescription });
   const city = getCity(slug);
   if (city) return pageMeta({ path: `/${slug}/`, title: city.metaTitle, description: city.metaDescription });
+  const industry = getIndustry(slug);
+  if (industry) return pageMeta({ path: `/${slug}/`, title: industry.metaTitle, description: industry.metaDescription });
   const post = getPost(slug);
   if (!post) return {};
   return pageMeta({ path: `/${slug}/`, title: post.seoTitle, description: post.seoDescription, type: "article", publishedTime: post.date, modifiedTime: post.updated, image: post.image || undefined });
@@ -44,6 +47,8 @@ export default async function SlugPage({ params }: { params: Promise<Params> }) 
   if (service) return <ServiceView s={service} />;
   const city = getCity(slug);
   if (city) return <CityView c={city} />;
+  const industry = getIndustry(slug);
+  if (industry) return <IndustryView i={industry} />;
   const post = getPost(slug);
   if (!post) notFound();
   return <PostView post={post} />;
@@ -181,7 +186,123 @@ function ServiceView({ s }: { s: Service }) {
           )}
         </Container>
       </section>
+      <IndustryLinks />
       <AreaLinks title={`${s.short} – gdzie działamy`} />
+      <CtaBand className="pt-0 sm:pt-0" />
+    </>
+  );
+}
+
+function IndustryView({ i }: { i: Industry }) {
+  const related = i.services.map((x) => getService(x)).filter((x): x is Service => Boolean(x));
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: i.h1,
+    description: i.metaDescription,
+    url: `${siteUrl}/${i.slug}/`,
+    serviceType: `Księgowość ${i.forWhom}`,
+    audience: { "@type": "BusinessAudience", name: i.name },
+    provider: { "@id": `${siteUrl}/#firma` },
+    areaServed: { "@type": "Country", name: "Polska" },
+    offers: { "@type": "AggregateOffer", priceCurrency: "PLN", lowPrice: packs.jdg[0].price, offerCount: packs.jdg.length + packs.spolka.length, url: `${siteUrl}/uslugi-ksiegowe-cennik/` },
+  };
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema(siteUrl, [{ name: "Oferta", path: "/oferta/" }, { name: i.name, path: `/${i.slug}/` }])} />
+      <JsonLd data={ld} />
+      <PageHero>
+        <Breadcrumbs items={[{ name: "Oferta", href: "/oferta/" }, { name: i.name }]} />
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <p className="eyebrow">Księgowość {i.forWhom}</p>
+            <h1 className="mt-5 text-balance text-4xl sm:text-5xl lg:text-[3.2rem]">{i.h1}</h1>
+            <p className="mt-5 max-w-2xl text-lg sm:text-xl">{i.lead}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href="/kontakt/#formularz">Zapytaj o wycenę</Button>
+              <Button href="/kalkulator-ksiegowosci/" variant="ghost">
+                Policz koszt księgowości
+              </Button>
+            </div>
+          </div>
+          <div className="relative pb-24 sm:pb-20">
+            <Photo name={i.photo} alt={i.photoAlt} priority />
+            <div className="card absolute bottom-0 left-5 right-5 p-5 shadow-xl sm:left-8 sm:right-8">
+              <CheckList className="text-[0.95rem]" items={i.highlights} />
+            </div>
+          </div>
+        </div>
+      </PageHero>
+
+      <section className="py-16 sm:py-20">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+          <div className="space-y-12">
+            {i.sections.map((sec) => (
+              <div key={sec.title}>
+                <h2 className="text-[1.9rem] sm:text-[2.2rem]">{sec.title}</h2>
+                <p className="mt-4 text-lg">{sec.text}</p>
+                {sec.bullets && <CheckList className="mt-6" items={sec.bullets} />}
+              </div>
+            ))}
+            <div>
+              <h2 className="text-[1.9rem] sm:text-[2.2rem]">Ile kosztuje księgowość {i.forWhom}?</h2>
+              <p className="mt-4 text-lg">
+                Cena zależy od formy prawnej i liczby dokumentów, a nie od branży. Jednoosobowa działalność płaci od {packs.jdg[0].price} zł netto miesięcznie, spółka z o.o. od {packs.spolka[0].price} zł netto. Obsługę pracowników rozliczamy osobną stawką za osobę.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button href="/uslugi-ksiegowe-cennik/" variant="ghost">
+                  Pełny cennik
+                </Button>
+                <Button href="/kalkulator-formy-opodatkowania/" variant="ghost">
+                  Kalkulator formy opodatkowania
+                </Button>
+              </div>
+            </div>
+          </div>
+          <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            <div className="card p-7">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Co rozliczamy</p>
+              <CheckList className="mt-4 text-[0.97rem]" items={i.scope} />
+            </div>
+            <div className="on-dark rounded-[1.75rem] bg-navy p-7 text-white">
+              <p className="eyebrow on-dark">Bezpłatna wycena</p>
+              <p className="mt-4 font-display text-2xl font-semibold leading-tight text-white">Opowiedz nam o swojej firmie</p>
+              <p className="mt-3 text-white/75">Odpowiadamy zwykle w ciągu jednego dnia roboczego.</p>
+              <div className="mt-6 space-y-3">
+                <Button href="/kontakt/#formularz" variant="sky" className="w-full">
+                  Napisz do nas
+                </Button>
+                <Button href={site.phoneHref} variant="outline-light" className="w-full" arrow={false}>
+                  {site.phone}
+                </Button>
+              </div>
+            </div>
+          </aside>
+        </Container>
+      </section>
+
+      <section className="border-y border-line bg-paper-2/60 py-16 sm:py-20">
+        <Container>
+          <SectionHead eyebrow="Usługi" title={`Z czego korzystają firmy z branży: ${i.name.toLowerCase()}`} />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((x) => (
+              <ServiceCard key={x.slug} s={x} />
+            ))}
+          </div>
+          <ServiceLinks exclude={related.map((x) => x.slug)} />
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <Container className="max-w-4xl">
+          <SectionHead eyebrow="FAQ" title={`Księgowość ${i.forWhom}: pytania i odpowiedzi`} />
+          <div className="mt-8">
+            <Faq items={i.faq} />
+          </div>
+        </Container>
+      </section>
+      <IndustryLinks exclude={i.slug} title="Inne branże, które obsługujemy" />
+      <AreaLinks />
       <CtaBand className="pt-0 sm:pt-0" />
     </>
   );

@@ -1,3 +1,4 @@
+import { IndustryLinks } from "@/components/seo-blocks";
 import Link from "next/link";
 import { ArrowRight, CloudUpload, Calculator as CalcIcon, MapPin, MessagesSquare, ShieldCheck, UserRoundCheck } from "lucide-react";
 import Calculator from "@/components/Calculator";
@@ -78,6 +79,8 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <IndustryLinks className="border-t-0 pt-0 sm:pt-0" />
 
       <section id="kalkulator" className="scroll-mt-24 border-y border-line bg-paper-2/60 py-20 sm:py-24">
         <Container>

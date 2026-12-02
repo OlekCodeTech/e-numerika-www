@@ -1,4 +1,4 @@
-import { AreaLinks } from "@/components/seo-blocks";
+import { AreaLinks, IndustryLinks } from "@/components/seo-blocks";
 import { CtaBand, PageHero, ServiceCard } from "@/components/blocks";
 import { Photo } from "@/components/HeroArt";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
@@ -47,6 +47,7 @@ export default function OfferPage() {
           </Container>
         </section>
       ))}
+      <IndustryLinks />
       <AreaLinks />
       <CtaBand />
     </>

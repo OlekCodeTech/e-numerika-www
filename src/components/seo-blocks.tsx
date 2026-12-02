@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Container, SectionHead } from "@/components/ui";
 import { cities } from "@/data/cities";
+import { industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { getAllPosts } from "@/lib/posts";
 
@@ -70,5 +71,31 @@ export function PostLinks({ slugs, limit = 3 }: { slugs?: string[]; limit?: numb
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Kafle branż – „księgowość dla …”. */
+export function IndustryLinks({ exclude, title = "Księgowość dopasowana do branży", lead = "Każda branża ma swoje stawki VAT, obowiązki i typowe pułapki. Zobacz, jak prowadzimy księgowość w Twojej.", className = "" }: { exclude?: string; title?: string; lead?: string; className?: string }) {
+  return (
+    <section className={`border-t border-line py-16 sm:py-20 ${className}`}>
+      <Container>
+        <SectionHead eyebrow="Branże" title={title} lead={lead} />
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {industries
+            .filter((i) => i.slug !== exclude)
+            .map((i) => (
+              <li key={i.slug}>
+                <Link href={`/${i.slug}/`} className="card group flex h-full items-center justify-between gap-4 p-6 transition-colors hover:border-navy/40">
+                  <span>
+                    <span className="block font-display text-xl font-bold text-ink group-hover:text-teal">{i.name}</span>
+                    <span className="mt-1 block text-[0.95rem] text-muted">Księgowość {i.forWhom}</span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-teal transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </Container>
+    </section>
   );
 }
