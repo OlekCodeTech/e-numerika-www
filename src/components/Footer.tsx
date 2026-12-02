@@ -107,7 +107,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-7 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.legalName} · KRS {site.krs} · NIP {site.nip} · REGON {site.regon}
+            © {new Date().getFullYear()} {site.legalName} · KRS {site.krs} · NIP {site.nip} · REGON {site.regon} · kapitał zakładowy {site.capital}
           </p>
           <p>
             Realizacja:{" "}

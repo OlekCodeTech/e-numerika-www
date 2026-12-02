@@ -7,7 +7,7 @@ Dbamy o prywatność osób odwiedzających serwis e-numerika.pl. Poniżej wyjaś
 
 ## 1. Administrator danych
 
-Administratorem danych osobowych jest E-Numerika spółka z ograniczoną odpowiedzialnością z siedzibą w Bezrzeczu, ul. Korzenna 23, 72-003 Bezrzecze, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez Sąd Rejonowy Szczecin-Centrum w Szczecinie, XIII Wydział Gospodarczy KRS pod numerem KRS 0001170899, NIP 8513329867, REGON 541640077. W sprawach dotyczących danych osobowych możesz pisać na adres biuro@e-numerika.pl.
+Administratorem danych osobowych jest E-Numerika spółka z ograniczoną odpowiedzialnością z siedzibą w Bezrzeczu, ul. Korzenna 23, 72-003 Bezrzecze, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez Sąd Rejonowy Szczecin-Centrum w Szczecinie, XIII Wydział Gospodarczy KRS pod numerem KRS 0001170899, z kapitałem zakładowym 5 000 zł, NIP 8513329867, REGON 541640077. W sprawach dotyczących danych osobowych możesz pisać na adres biuro@e-numerika.pl.
 
 Kontakt w sprawach dotyczących danych osobowych: [biuro@e-numerika.pl](mailto:biuro@e-numerika.pl), tel. +48 666 665 612.
 

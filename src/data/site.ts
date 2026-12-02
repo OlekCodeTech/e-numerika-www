@@ -15,6 +15,7 @@ export const site = {
   nip: "8513329867",
   regon: "541640077",
   krs: "0001170899",
+  capital: "5 000 zł",
   /** sąd rejestrowy – właściwy dla siedziby w Bezrzeczu (spółka rejestrowana w S24) */
   court: "Sąd Rejonowy Szczecin-Centrum w Szczecinie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego",
   social: [

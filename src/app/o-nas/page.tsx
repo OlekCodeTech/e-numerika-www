@@ -99,6 +99,7 @@ export default function AboutPage() {
                 ["Adres", `${site.street}, ${site.postal} ${site.city}`],
                 ["KRS", site.krs],
                 ["Sąd rejestrowy", site.court],
+                ["Kapitał zakładowy", site.capital],
                 ["NIP", site.nip],
                 ["REGON", site.regon],
                 ["Telefon", site.phone],
