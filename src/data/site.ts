@@ -12,6 +12,10 @@ export const site = {
   region: "zachodniopomorskie",
   nip: "8513329867",
   regon: "541640077",
+  social: [
+    { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61576199893195" },
+    { name: "Instagram", url: "https://www.instagram.com/enumerika_biurorachunkowe" },
+  ],
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Korzenna+23%2C+72-003+Bezrzecze",
 };
 

@@ -40,6 +40,15 @@ export default function Footer() {
                 </span>
               </li>
             </ul>
+            <ul className="mt-6 flex gap-3">
+              {site.social.map((x) => (
+                <li key={x.name}>
+                  <a href={x.url} target="_blank" rel="noopener" className="inline-flex rounded-full border border-white/25 px-4 py-1.5 text-sm font-semibold text-white/85 transition-colors hover:border-sky hover:text-sky">
+                    {x.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-label="Usługi">

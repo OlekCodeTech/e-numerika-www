@@ -7,9 +7,10 @@ import sharp from "sharp";
 import { logoH } from "./lib/brand.mjs";
 
 const LOGO = process.env.STOPKA_LOGO || "https://olekcodetech.github.io/e-numerika-www/brand/png/stopka-logo.png";
+const SOCIAL = [["Facebook", "https://www.facebook.com/profile.php?id=61576199893195"], ["Instagram", "https://www.instagram.com/enumerika_biurorachunkowe"]];
 const people = [
-  { file: "kornelia-olek", name: "Kornelia Olek", role: "", email: "kornelia.olek@e-numerika.pl", phone: "+48 666 665 612" },
-  { file: "lubomira-korzeniewska", name: "Lubomira Korzeniewska", role: "", email: "lubomira.korzeniewska@e-numerika.pl", phone: "+48 666 665 612" },
+  { file: "kornelia-olek", name: "Kornelia Olek", role: "Founder of E-Numerika", email: "kornelia.olek@e-numerika.pl", phone: "+48 690 044 020" },
+  { file: "lubomira-korzeniewska", name: "Lubomira Korzeniewska", role: "Founder of E-Numerika", email: "lubomira.korzeniewska@e-numerika.pl", phone: "+48 666 665 612" },
   { file: "biuro", name: "Biuro rachunkowe E-Numerika", role: "", email: "biuro@e-numerika.pl", phone: "+48 666 665 612" },
 ];
 
@@ -36,6 +37,11 @@ const sig = (p) => `<table cellpadding="0" cellspacing="0" border="0" style="${F
       tel. <a href="tel:${p.phone.replace(/\s/g, "")}" style="color:#003366;text-decoration:none;font-weight:bold;">${p.phone}</a><br>
       <a href="mailto:${p.email}" style="color:#003366;text-decoration:none;">${p.email}</a> &nbsp;·&nbsp; <a href="https://e-numerika.pl" style="color:#0f6b78;text-decoration:none;font-weight:bold;">e-numerika.pl</a><br>
       <span style="color:#6b7a7d;">ul. Korzenna 23, 72-003 Bezrzecze &nbsp;·&nbsp; NIP 8513329867</span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0 0 0;">
+      ${SOCIAL.map(([n, u]) => `<a href="${u}" style="${F}display:inline-block;font-size:12px;font-weight:bold;color:#003366;text-decoration:none;background:#dceef0;border-radius:20px;padding:4px 12px;margin-right:6px;">${n}</a>`).join("")}
     </td>
   </tr>
 </table>`;

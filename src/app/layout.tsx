@@ -39,6 +39,7 @@ const organization = {
   address: { "@type": "PostalAddress", streetAddress: site.street, postalCode: site.postal, addressLocality: site.city, addressRegion: site.region, addressCountry: "PL" },
   areaServed: [...cities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Polska" }],
   knowsLanguage: "pl",
+  sameAs: site.social.map((x) => x.url),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Usługi księgowe i kadrowe",
