@@ -94,10 +94,27 @@ export default function CookieConsent() {
     setDetails(false);
   };
 
-  if (!open) return null;
+  if (!open)
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          const cur = readConsent();
+          setAnalytics(cur?.analytics ?? false);
+          setMarketing(cur?.marketing ?? false);
+          setDetails(true);
+          setOpen(true);
+        }}
+        aria-label="Ustawienia plików cookie"
+        title="Ustawienia plików cookie"
+        className="group fixed bottom-4 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white text-navy shadow-[0_12px_30px_-12px_rgba(0,51,102,0.55)] transition-colors hover:bg-navy hover:text-sky sm:bottom-5 sm:left-5"
+      >
+        <Cookie className="h-6 w-6 transition-transform group-hover:rotate-12" aria-hidden />
+      </button>
+    );
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[30rem]">
+    <div role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[30rem]">
       <div className="max-h-[85vh] overflow-y-auto rounded-[1.5rem] border border-line bg-white p-6 shadow-[0_30px_80px_-30px_rgba(0,51,102,0.55)]">
         <div className="flex items-start justify-between gap-4">
           <p id="cookie-title" className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">

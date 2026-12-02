@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   basePath,
   images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   reactStrictMode: true,
+  devIndicators: false,
 };
 
 export default nextConfig;
