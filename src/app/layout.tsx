@@ -38,6 +38,8 @@ const organization = {
   telephone: site.phone,
   email: site.email,
   taxID: site.nip,
+  vatID: `PL${site.nip}`,
+  identifier: [{ "@type": "PropertyValue", propertyID: "KRS", value: site.krs }, { "@type": "PropertyValue", propertyID: "REGON", value: site.regon }],
   priceRange: `od ${packs.jdg[0].price} zł netto / mies.`,
   address: { "@type": "PostalAddress", streetAddress: site.street, postalCode: site.postal, addressLocality: site.city, addressRegion: site.region, addressCountry: "PL" },
   areaServed: [...cities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "Country", name: "Polska" }],

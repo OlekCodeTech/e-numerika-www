@@ -14,6 +14,7 @@ export const site = {
   region: "zachodniopomorskie",
   nip: "8513329867",
   regon: "541640077",
+  krs: "0001170899",
   social: [
     { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61576199893195" },
     { name: "Instagram", url: "https://www.instagram.com/enumerika_biurorachunkowe" },

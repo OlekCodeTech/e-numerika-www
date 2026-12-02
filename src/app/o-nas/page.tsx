@@ -97,6 +97,7 @@ export default function AboutPage() {
                 ["Nazwa", site.legalName],
                 ["Wspólniczki", site.owners.join(", ")],
                 ["Adres", `${site.street}, ${site.postal} ${site.city}`],
+                ["KRS", site.krs],
                 ["NIP", site.nip],
                 ["REGON", site.regon],
                 ["Telefon", site.phone],
