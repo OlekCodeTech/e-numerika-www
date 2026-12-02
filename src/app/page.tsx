@@ -91,6 +91,24 @@ export default function Home() {
               Pełny kalkulator z kadrami i płacami
             </Link>
           </p>
+          <div className="mt-14 grid gap-5 lg:grid-cols-2">
+            <Link href="/kalkulator-formy-opodatkowania/" className="card group flex flex-col p-7 transition-colors hover:border-navy/40 sm:p-9">
+              <p className="eyebrow">Kalkulator podatkowy</p>
+              <h3 className="mt-4 text-2xl sm:text-[1.7rem]">Skala, podatek liniowy czy ryczałt?</h3>
+              <p className="mt-3">Wpisz przychód i koszty, a zobaczysz, ile zostaje na rękę w każdej formie opodatkowania. Z podatkiem, składką zdrowotną i ZUS.</p>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-navy group-hover:text-teal">
+                Porównaj formy opodatkowania <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </Link>
+            <Link href="/zmiana-biura-rachunkowego/" className="on-dark group flex flex-col rounded-[1.75rem] bg-navy p-7 text-white transition-colors hover:bg-navy-2 sm:p-9">
+              <p className="eyebrow on-dark">Masz już księgową?</p>
+              <h3 className="mt-4 text-2xl text-white sm:text-[1.7rem]">Zmiana biura rachunkowego bez przerwy w rozliczeniach</h3>
+              <p className="mt-3 text-white/75">Odbieramy dokumenty od poprzedniego biura, sprawdzamy salda i rozliczamy kolejny miesiąc. Także w trakcie roku.</p>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-sky">
+                Zobacz, jak to wygląda <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </Link>
+          </div>
         </Container>
       </section>
 

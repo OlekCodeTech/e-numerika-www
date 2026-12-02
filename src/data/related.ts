@@ -6,7 +6,7 @@ export const postServices: Record<string, string[]> = {
   "spolka-z-o-o-podstawowe-informacje-ktore-warto-znac": ["ksiegowosc-spolki-z-oo", "sprawozdania-i-bilans", "zakladanie-spolek-z-oo"],
   "spolka-z-ograniczona-odpowiedzialnoscia-czy-warto-ja-zalozyc-na-start-biznesu-zalety-spolki-z-o-o-krok-po-kroku": ["zakladanie-spolek-z-oo", "ksiegowosc-spolki-z-oo", "wspieramy-i-doradzamy"],
   "samochod-w-firmie-a-koszty-dzialalnosci-co-mozna-wrzucic-w-koszty": ["ksiegowosc-jdg", "doradztwo-podatkowe", "kompletna-obsluga-ksiegowa"],
-  "biuro-rachunkowe-online-rozwiazania-dla-biznesu": ["biuro-rachunkowe-online", "kompletna-obsluga-ksiegowa", "obsluga-kadrowa-i-placowa"],
+  "biuro-rachunkowe-online-rozwiazania-dla-biznesu": ["biuro-rachunkowe-online", "zmiana-biura-rachunkowego", "kompletna-obsluga-ksiegowa"],
 };
 
 /** Usługi dla wpisu; nowe wpisy bez mapowania dostają trzy podstawowe. */

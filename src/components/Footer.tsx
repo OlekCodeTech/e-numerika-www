@@ -84,6 +84,7 @@ export default function Footer() {
                 ["/oferta/", "Oferta"],
                 ["/uslugi-ksiegowe-cennik/", "Cennik"],
                 ["/kalkulator-ksiegowosci/", "Kalkulator wyceny"],
+                ["/kalkulator-formy-opodatkowania/", "Kalkulator formy opodatkowania"],
                 ["/porady-dla-przedsiebiorcow/", "Blog"],
                 ["/o-nas/", "O nas"],
                 ["/kontakt/", "Kontakt"],

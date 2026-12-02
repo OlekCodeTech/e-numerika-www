@@ -466,6 +466,63 @@ export const services: Service[] = [
       { q: "Czy mogę przyjechać do biura?", a: "Tak. Siedziba biura mieści się w Bezrzeczu pod Szczecinem, a z klientami z Wielunia i okolic spotykamy się po wcześniejszym umówieniu." },
     ],
   },
+  {
+    slug: "zmiana-biura-rachunkowego",
+    name: "Zmiana biura rachunkowego",
+    short: "Zmiana biura",
+    icon: "handshake",
+    group: "doradztwo",
+    badge: "Bez przerwy w rozliczeniach",
+    teaser: "Przejmujemy księgi od poprzedniego biura, także w trakcie roku. Odbieramy dokumenty, sprawdzamy salda i rozliczamy kolejny miesiąc.",
+    metaTitle: "Zmiana biura rachunkowego – przejęcie ksiąg krok po kroku",
+    metaDescription: "Zmiana biura rachunkowego bez przerwy w rozliczeniach, także w trakcie roku. Odbieramy dokumenty od poprzedniego biura, weryfikujemy salda i składamy pełnomocnictwa.",
+    h1: "Zmiana biura rachunkowego bez przerwy w rozliczeniach",
+    lead: "Księgową można zmienić w dowolnym miesiącu. Bierzemy na siebie kontakt z poprzednim biurem, odbiór dokumentów i sprawdzenie ksiąg, a Ty prowadzisz firmę jak dotąd.",
+    highlights: ["Przejęcie także w trakcie roku", "Odbiór dokumentów od poprzedniego biura", "Weryfikacja sald przed pierwszą deklaracją"],
+    sections: [
+      {
+        title: "Jak wygląda zmiana biura krok po kroku",
+        text: "Cały proces zajmuje zwykle od kilku dni do końca okresu wypowiedzenia dotychczasowej umowy. Twoja rola kończy się na podpisaniu dokumentów.",
+        bullets: [
+          "Rozmowa i wycena: pytamy o formę działalności, liczbę dokumentów i pracowników",
+          "Sprawdzasz okres wypowiedzenia w obecnej umowie i składasz wypowiedzenie",
+          "Podpisujesz umowę z nami oraz pełnomocnictwa do urzędu skarbowego i ZUS",
+          "Odbieramy dokumentację i dane z programu księgowego od poprzedniego biura",
+          "Weryfikujemy salda, rozrachunki i złożone deklaracje",
+          "Rozliczamy pierwszy miesiąc i informujemy, co wymaga uporządkowania",
+        ],
+      },
+      {
+        title: "Co powinno przekazać poprzednie biuro",
+        text: "Dokumentacja księgowa jest własnością Twojej firmy. Przygotowujemy listę rzeczy do odbioru i protokół przekazania, żeby niczego nie zabrakło.",
+        bullets: [
+          "Dokumenty źródłowe: faktury, wyciągi, umowy, raporty kasowe",
+          "KPiR lub ewidencję przychodów, a przy pełnej księgowości zestawienie obrotów i sald oraz dziennik",
+          "Ewidencje VAT i wysłane pliki JPK z potwierdzeniami",
+          "Deklaracje podatkowe i ZUS z urzędowymi potwierdzeniami odbioru",
+          "Ewidencję środków trwałych i plan amortyzacji",
+          "Akta osobowe, listy płac i kartoteki pracowników",
+        ],
+      },
+      {
+        title: "Kiedy warto zmienić księgową",
+        text: "Najczęstszy powód to brak kontaktu: pytania zostają bez odpowiedzi, a o kwocie podatku dowiadujesz się w dniu płatności. Inne sygnały to powtarzające się korekty, pisma z urzędu, których nikt nie wyjaśnia, oraz cennik, który rośnie bez uprzedzenia. Zmiana na początku roku jest najprostsza, ale nie trzeba na nią czekać.",
+      },
+      {
+        title: "Czego nie musisz się obawiać",
+        text: "Zmiana biura nie przerywa rozliczeń i nie wymaga zgody poprzedniego biura. Jeżeli w przejętych księgach znajdziemy błędy, pokazujemy je wprost i proponujemy korekty, zanim zrobi to urząd.",
+        bullets: ["Terminy podatkowe i ZUS pozostają dotrzymane", "Poprzednie biuro ma obowiązek wydać dokumentację firmy", "Historię rozliczeń przenosimy do naszego systemu", "Od pierwszego dnia masz jedną, dedykowaną księgową"],
+      },
+    ],
+    faq: [
+      { q: "Czy można zmienić biuro rachunkowe w trakcie roku?", a: "Tak, w dowolnym miesiącu. Przejmujemy księgi z bieżącym stanem, weryfikujemy dotychczasowe zapisy i kontynuujemy rozliczenia od kolejnego okresu." },
+      { q: "Ile trwa zmiana biura rachunkowego?", a: "Samo przejęcie dokumentów i weryfikacja zajmują zwykle kilka dni roboczych. O terminie rozpoczęcia decyduje okres wypowiedzenia w Twojej obecnej umowie, najczęściej od jednego do trzech miesięcy." },
+      { q: "Czy muszę sam odbierać dokumenty od poprzedniego biura?", a: "Nie musisz. Na podstawie upoważnienia kontaktujemy się z poprzednim biurem, ustalamy listę dokumentów i podpisujemy protokół przekazania." },
+      { q: "Co, jeśli poprzednie biuro popełniło błędy?", a: "Po weryfikacji dostajesz listę rozbieżności z propozycją korekt. Poprawiamy to, co wymaga korekty deklaracji, a o odpowiedzialności poprzedniego biura decydują zapisy Twojej dotychczasowej umowy." },
+      { q: "Ile kosztuje przejęcie ksiąg?", a: "Bieżąca obsługa jest rozliczana według cennika pakietów. Jeżeli księgi wymagają uporządkowania zaległych okresów, wyceniamy to osobno po weryfikacji i przed rozpoczęciem prac." },
+      { q: "Czy zmiana księgowej wymaga zgłoszenia w urzędzie?", a: "Składamy nowe pełnomocnictwa do podpisywania deklaracji i do kontaktu z ZUS, a poprzednie odwołujemy. Zmianę miejsca przechowywania dokumentacji zgłaszamy tam, gdzie wymagają tego przepisy." },
+    ],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

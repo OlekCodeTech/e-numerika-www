@@ -21,6 +21,7 @@ export function GET() {
     `- Kadry i płace: od ${Math.min(...hr.map((h) => h.price))} zł za osobę`,
     `- [Pełny cennik](${u("/uslugi-ksiegowe-cennik/")})`,
     `- [Kalkulator księgowości](${u("/kalkulator-ksiegowosci/")})`,
+    `- [Kalkulator formy opodatkowania: skala, liniowy, ryczałt](${u("/kalkulator-formy-opodatkowania/")})`,
     "",
     "## Usługi",
     ...services.map((s) => `- [${s.name}](${u(`/${s.slug}/`)}): ${s.teaser}`),

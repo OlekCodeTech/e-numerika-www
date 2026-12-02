@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock, MapPin, RefreshCw } from "lucide-react";
 import Faq from "@/components/Faq";
 import { Photo } from "@/components/HeroArt";
-import JsonLd, { breadcrumbSchema, faqSchema } from "@/components/JsonLd";
+import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 import { AreaLinks, PostLinks, ServiceLinks } from "@/components/seo-blocks";
 import { CtaBand, PageHero, PostCard, ServiceCard, ServiceIcon } from "@/components/blocks";
 import { Breadcrumbs, Button, CheckList, Container, SectionHead } from "@/components/ui";
@@ -60,6 +60,7 @@ const servicePhoto: Record<string, [string, string]> = {
   "wspieramy-i-doradzamy": ["wspolpraca-uscisk-dloni", "Uścisk dłoni księgowej i klienta nad dokumentami"],
   "zakladanie-spolek-z-oo": ["wspolpraca-uscisk-dloni", "Uścisk dłoni po podpisaniu dokumentów spółki"],
   "schematy-dekretacji-rewizor-nexo": ["program-ksiegowy-ekran", "Program księgowy z tabelami zapisów na monitorze"],
+  "zmiana-biura-rachunkowego": ["wspolpraca-uscisk-dloni", "Uścisk dłoni z nową księgową przy przekazaniu dokumentów firmy"],
   "biuro-rachunkowe-online": ["faktura-zdjecie-telefonem", "Zdjęcie faktury telefonem do księgowości online"],
 };
 
@@ -135,6 +136,12 @@ function ServiceView({ s }: { s: Service }) {
                 </Button>
               </div>
             </div>
+            {["ksiegowosc-jdg", "doradztwo-podatkowe", "wspieramy-i-doradzamy", "kompletna-obsluga-ksiegowa"].includes(s.slug) && (
+              <Link href="/kalkulator-formy-opodatkowania/" className="card mt-4 block p-6 transition-colors hover:border-navy/40">
+                <p className="font-semibold text-ink">Kalkulator formy opodatkowania</p>
+                <p className="mt-1 text-sm text-muted">Skala, podatek liniowy czy ryczałt? Sprawdź, ile zostaje na rękę.</p>
+              </Link>
+            )}
             {s.group !== "wdrozenia" && (
               <Link href="/kalkulator-ksiegowosci/" className="card mt-4 block p-6 transition-colors hover:border-navy/40">
                 <p className="font-semibold text-ink">Kalkulator księgowości</p>
@@ -332,7 +339,6 @@ function PostView({ post }: { post: Post }) {
   return (
     <>
       <JsonLd data={article} />
-      {post.faq.length > 0 && <JsonLd data={faqSchema(post.faq)} />}
       <JsonLd data={breadcrumbSchema(siteUrl, [{ name: "Blog", path: "/porady-dla-przedsiebiorcow/" }, { name: post.title, path: `/${post.slug}/` }])} />
       <article>
         <PageHero>

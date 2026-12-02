@@ -37,6 +37,13 @@ export default function CalculatorPage() {
       <section className="py-14 sm:py-20">
         <Container>
           <Calculator />
+          <p className="mt-6 text-center">
+            Zastanawiasz się nad formą opodatkowania?{" "}
+            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/kalkulator-formy-opodatkowania/`} className="font-semibold text-navy underline decoration-sky-2 decoration-2 underline-offset-4 hover:text-teal">
+              Porównaj skalę, podatek liniowy i ryczałt
+            </a>
+            .
+          </p>
         </Container>
       </section>
 
