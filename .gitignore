@@ -50,3 +50,4 @@ public/api/contact-config.php
 contact-config.php
 /scripts/_src
 /dist
+/brand/social/*.zip

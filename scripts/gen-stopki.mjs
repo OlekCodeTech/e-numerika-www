@@ -6,7 +6,7 @@ import fs from "node:fs";
 import sharp from "sharp";
 import { logoH } from "./lib/brand.mjs";
 
-const LOGO = process.env.STOPKA_LOGO || "https://olekcodetech.github.io/e-numerika-www/brand/png/stopka-logo.png";
+const LOGO = process.env.STOPKA_LOGO || "https://e-numerika.pl/brand/png/stopka-logo.png";
 const SOCIAL = [["Facebook", "https://www.facebook.com/profile.php?id=61576199893195"], ["Instagram", "https://www.instagram.com/enumerika_biurorachunkowe"]];
 const people = [
   { file: "kornelia-olek", name: "Kornelia Olek", role: "Founder of E-Numerika", email: "kornelia.olek@e-numerika.pl", phone: "+48 690 044 020" },
@@ -56,24 +56,42 @@ fs.writeFileSync("brand/stopki/podglad.html", `<!doctype html><html lang="pl"><h
 ${people.map((p) => `<h2 style="font-size:15px;margin:28px 0 8px;color:#0f6b78;">${p.name}</h2><div style="background:#fff;border:1px solid #d5e2e4;border-radius:12px;padding:24px;">${sig(p)}</div>`).join("\n")}
 </div></body></html>\n`);
 
-fs.writeFileSync("brand/stopki/INSTRUKCJA.md", `# Stopki e-mail E-Numerika
+fs.writeFileSync("brand/stopki/INSTRUKCJA.md", `# Stopki e-mail E-Numerika – jak ustawić w Outlooku
 
-Pliki: po jednym HTML na osobę oraz \`podglad.html\` ze wszystkimi stopkami.
+Pliki: po jednym HTML na osobę oraz \`podglad.html\` ze wszystkimi stopkami. Logo wczytuje się z ${LOGO}.
 
-## Jak ustawić
-1. Otwórz \`podglad.html\` w przeglądarce.
-2. Zaznacz całą stopkę w białej ramce i skopiuj (Ctrl+C).
-3. Wklej w ustawieniach podpisu:
-   - **Gmail / Google Workspace:** Ustawienia → Zobacz wszystkie ustawienia → Ogólne → Podpis.
-   - **Outlook:** Plik → Opcje → Poczta → Podpisy.
-   - **Thunderbird:** Konfiguracja kont → pole podpisu, zaznacz „Użyj HTML” i wklej zawartość pliku \`.html\` danej osoby.
-   - **Poczta na telefonie (iPhone):** wyślij sobie maila ze stopką, skopiuj ją z wiadomości i wklej w Ustawienia → Poczta → Podpis.
+## Skopiowanie stopki
+1. Otwórz \`podglad.html\` w przeglądarce (Edge lub Chrome).
+2. Zaznacz myszą całą swoją stopkę w białej ramce – od imienia do przycisków Facebook / Instagram.
+3. Skopiuj (Ctrl+C).
 
-## Logo
-Logo wczytuje się z adresu: ${LOGO}
-Po wdrożeniu nowej strony na e-numerika.pl wygeneruj stopki ponownie z adresem docelowym (patrz nagłówek \`scripts/gen-stopki.mjs\`) i wklej je jeszcze raz.
+## Nowy Outlook dla Windows i Outlook w przeglądarce (outlook.office.com)
+1. Ustawienia (koło zębate w prawym górnym rogu) → Konta → Podpisy.
+2. „+ Nowy podpis”, wpisz nazwę, np. „E-Numerika”.
+3. Wklej stopkę (Ctrl+V) w pole edycji.
+4. Niżej wybierz ją jako domyślną dla nowych wiadomości oraz dla odpowiedzi i przekazywanych.
+5. Zapisz.
+
+## Klasyczny Outlook dla Windows (Microsoft 365 / Office)
+1. Plik → Opcje → Poczta → przycisk „Podpisy…”.
+2. „Nowy”, wpisz nazwę, wklej stopkę w dolne pole.
+3. Po prawej wybierz konto e-mail i ustaw podpis dla „Nowe wiadomości” oraz „Odpowiedzi/przekazywanie dalej”.
+4. OK.
+
+## Outlook na Macu
+Outlook → Ustawienia → Podpisy → „+” → wklej stopkę → zamknij okno; domyślny podpis wybierzesz w tym samym oknie.
+
+## Outlook na telefonie
+Ustawienia → wybierz konto → Podpis. Aplikacja mobilna obsługuje tylko prosty tekst, dlatego wklej tam wersję tekstową:
+
+Imię Nazwisko
+Founder of E-Numerika
+tel. +48 … | e-mail … | e-numerika.pl
+
+## Gdyby logo się nie wyświetlało
+Outlook czasem blokuje obrazy z internetu w podglądzie. U odbiorcy logo pojawi się po kliknięciu „Pobierz obrazy” albo automatycznie, jeśli nadawca jest zaufany. Nie wklejaj logo jako załącznika – wtedy każda wiadomość będzie miała plik w załącznikach.
 
 ## Zmiana danych
-Imię, stanowisko, telefon i e-mail każdej osoby są na górze pliku \`scripts/gen-stopki.mjs\` (lista \`people\`). Pole \`role\` jest puste: wpisz stanowisko, jeśli ma się pojawiać pod nazwiskiem.
+Imię, stanowisko, telefon i e-mail każdej osoby są w \`scripts/gen-stopki.mjs\` (lista \`people\`).
 `);
 console.log("stopki:", people.map((p) => p.file).join(", "));
