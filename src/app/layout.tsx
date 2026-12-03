@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   description: "Biuro rachunkowe online E-Numerika: księgowość spółek z o.o. i JDG, kadry i płace, sprawozdania. Założenie spółki za 1 zł, program do faktur w cenie.",
   applicationName: site.name,
   formatDetection: { telephone: false },
+  verification: { other: { "msvalidate.01": "F716FF3447FF5C9F4C16608BAF810544" } },
   ...(process.env.NEXT_PUBLIC_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
 };
 
