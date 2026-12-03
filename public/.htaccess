@@ -16,6 +16,17 @@ RedirectMatch 301 ^/feed/?$ /porady-dla-przedsiebiorcow/
 RedirectMatch 301 ^/(category|tag|author)/.*$ /porady-dla-przedsiebiorcow/
 RedirectMatch 301 ^/sitemap_index\.xml$ /sitemap.xml
 RedirectMatch 301 ^/(post|page|category)-sitemap\.xml$ /sitemap.xml
+RedirectMatch 301 ^/(elementskit_template|metform-form)-sitemap\.xml$ /sitemap.xml
+RedirectMatch 301 ^/metform-form/.*$ /kontakt/
+RedirectMatch 301 ^/(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php)(/.*)?$ /
+RewriteCond %{QUERY_STRING} (^|&)elementskit_template= [NC]
+RewriteRule ^$ /kontakt/? [L,R=301]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|s)= [NC]
+RewriteRule ^$ /? [L,R=301]
+
+# Pliki nawigacji Next.js: klient pyta o __next.segment.__PAGE__.txt, eksport zapisuje __next.segment/__PAGE__.txt
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)__next\.(.+)\.__PAGE__\.txt$ $1__next.$2/__PAGE__.txt [L]
 
 # Adresy bez końcowego slasha -> ze slashem
 RewriteCond %{REQUEST_FILENAME} !-f

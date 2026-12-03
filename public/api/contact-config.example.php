@@ -5,19 +5,20 @@
  *  - albo obok contact.php w public_html/api/ (dostęp z przeglądarki blokuje .htaccess).
  * Nie commituj prawdziwego pliku do repozytorium.
  *
- * Wysyłka przez Google Workspace (poczta domeny jest w Google – rekord SPF dopuszcza tylko Google):
- *  1. Konto biuro@e-numerika.pl → Zarządzaj kontem Google → Bezpieczeństwo → Weryfikacja dwuetapowa (musi być włączona).
- *  2. Hasła aplikacji → utwórz „olekcodetech formularz” → skopiuj 16-znakowe hasło do 'pass' poniżej.
+ * Poczta domeny jest w Microsoft 365 (MX: *.mail.protection.outlook.com).
+ * Bez 'smtp' formularz wysyła przez PHP mail() serwera Hostingera – wtedy rekord SPF domeny musi zawierać
+ * include:_spf.mail.hostinger.com (inaczej Microsoft 365 odrzuci lub wrzuci wiadomość do spamu).
+ * Z 'smtp' (smtp.office365.com, port 587, STARTTLS) wymagane jest włączone uwierzytelnianie SMTP dla skrzynki w M365.
  */
 return [
     'to' => 'biuro@e-numerika.pl',
     'from' => 'biuro@e-numerika.pl',
     'from_name' => 'Formularz e-numerika.pl',
     'smtp' => [
-        'host' => 'smtp.gmail.com',
-        'port' => 465,
+        'host' => 'smtp.office365.com',
+        'port' => 587,
         'user' => 'biuro@e-numerika.pl',
-        'pass' => 'xxxx xxxx xxxx xxxx', // hasło aplikacji Google
+        'pass' => '', // hasło skrzynki lub hasło aplikacji M365 – puste = wysyłka przez PHP mail()
     ],
     'rate_limit' => 5,
     'dry_run' => false,
