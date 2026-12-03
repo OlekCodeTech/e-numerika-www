@@ -58,14 +58,11 @@ export default function ContactPage() {
                   </span>
                 </span>
               </div>
-              <p className="mt-4 text-[0.97rem]">Przed wizytą prosimy o kontakt telefoniczny. Spotkania w Wieluniu i okolicach umawiamy indywidualnie.</p>
-              <a href={site.mapUrl} target="_blank" rel="noopener" className="mt-3 inline-block font-semibold text-navy underline">
-                Wyznacz trasę w Mapach Google
-              </a>
+              <p className="mt-4 text-[0.97rem]">Obsługujemy klientów wyłącznie online: dokumenty przesyłasz przez internet, umowę podpisujesz elektronicznie, a z księgową rozmawiasz telefonicznie lub na wideo. Nie przyjmujemy klientów stacjonarnie.</p>
             </div>
             <div className="card p-6 text-[0.97rem]">
               <p className="font-semibold text-ink">Obsługujemy firmy z miast:</p>
-              <p className="mt-2">{cities.map((c) => c.name).join(", ")} oraz zdalnie z całej Polski.</p>
+              <p className="mt-2">{cities.map((c) => c.name).join(", ")} oraz z całej Polski – zawsze online.</p>
               <p className="tnum mt-4 text-muted">
                 NIP {site.nip} · REGON {site.regon}
               </p>
