@@ -19,6 +19,7 @@ Działają zawsze, bo bez nich strona nie spełniłaby swoich podstawowych funkc
 |---|---|---|---|
 | enumerika-zgoda-cookies | pamięć przeglądarki (localStorage) | zapamiętanie Twojego wyboru w banerze cookies | do czasu usunięcia przez Ciebie lub zmiany polityki |
 | enumerika-wycena | pamięć sesji (sessionStorage) | przeniesienie wyceny z kalkulatora do formularza kontaktowego | do zamknięcia karty przeglądarki |
+| _GRECAPTCHA i inne pliki Google reCAPTCHA | pliki cookie i pamięć przeglądarki Google | ochrona formularza kontaktowego przed spamem i botami (reCAPTCHA v3); ładowane tylko na stronach z formularzem | do 6 miesięcy |
 
 ### Statystyczne
 
@@ -30,7 +31,7 @@ Służą do dopasowania reklam i pomiaru skuteczności kampanii. Używamy ich wy
 
 ## 3. Treści zewnętrzne
 
-Strona nie osadza filmów, map ani wtyczek serwisów społecznościowych, które mogłyby zapisywać własne pliki cookie. Linki do naszych profili na Facebooku i Instagramie prowadzą do tych serwisów dopiero po kliknięciu.
+Na stronach z formularzem kontaktowym korzystamy z usługi Google reCAPTCHA, która chroni formularz przed spamem. Google może przy tym zapisywać własne pliki cookie i przetwarzać dane o urządzeniu i zachowaniu na stronie, zgodnie z [polityką prywatności Google](https://policies.google.com/privacy?hl=pl). Traktujemy ją jako narzędzie niezbędne do bezpiecznego działania formularza. Strona nie osadza filmów, map ani wtyczek serwisów społecznościowych. Linki do naszych profili na Facebooku i Instagramie prowadzą do tych serwisów dopiero po kliknięciu.
 
 ## 4. Jak zmienić ustawienia
 

@@ -4,7 +4,8 @@ Uruchom: python tools/build_prod.py  -> out/ gotowe do public_html, dist/e-numer
 import datetime, os, pathlib, shutil, subprocess, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-env = dict(os.environ, NEXT_PUBLIC_SITE_URL="https://e-numerika.pl", NEXT_PUBLIC_GA_ID="G-S68P1K9QJ9")
+env = dict(os.environ, NEXT_PUBLIC_SITE_URL="https://e-numerika.pl", NEXT_PUBLIC_GA_ID="G-S68P1K9QJ9",
+           NEXT_PUBLIC_RECAPTCHA_SITE_KEY="6Ld6Nj4uAAAAALAnUsaKa4pBKKltWwER829Oe7jq")  # klucz publiczny; tajny tylko w contact-config.php na serwerze
 for k in ("NEXT_PUBLIC_BASE_PATH", "NEXT_PUBLIC_NOINDEX"):
     env.pop(k, None)
 shutil.rmtree(ROOT / "out", ignore_errors=True)
